@@ -25,6 +25,10 @@ const LECONS_MANUEL = {
   "HSK 3 · L8": ["又", "满意", "电梯", "层", "害怕", "熊猫", "见面", "安静", "可乐", "一会儿", "马上", "洗手间", "老", "几乎", "变化", "健康", "重要"],
   "HSK 3 · L9": ["中文", "班", "一样", "最后", "放心", "一定", "担心", "比较", "了解", "先", "中间", "参加", "影响"],
   "HSK 3 · L10": ["个子", "矮", "历史", "体育", "数学", "方便", "自行车", "骑", "旧", "换", "地方", "中介", "主要", "环境", "附近"],
+  "HSK 3 · L11": ["图书馆", "借", "词典", "还", "灯", "会议", "结束", "忘记", "空调", "关", "地铁", "双", "筷子", "啤酒", "口", "瓶子", "笔记本", "电脑", "电子邮件", "习惯"],
+  "HSK 3 · L12": ["太阳", "西", "生气", "行李箱", "自己", "包", "发现", "护照", "起飞", "司机", "教", "画", "需要", "黑板"],
+  "HSK 3 · L13": ["终于", "爷爷", "礼物", "奶奶", "遇到", "一边", "过去", "一般", "愿意", "起来", "应该", "生活", "校长", "坏", "经常"],
+  "HSK 3 · L14": ["打扫", "干净", "然后", "冰箱", "洗澡", "节目", "月亮", "像", "盘子", "刮风", "叔叔", "阿姨", "故事", "声音", "菜单", "简单", "香蕉"],
 };
 /* Première leçon du manuel qui introduit chaque mot. */
 const LECON_DU_MOT = {};
@@ -46,6 +50,10 @@ const LECONS_TITRES = {
   "HSK 3 · L8": ["你去哪儿我就去哪儿", "Où tu vas, je vais"],
   "HSK 3 · L9": ["她的汉语说得跟中国人一样好", "Elle parle chinois aussi bien qu'une Chinoise"],
   "HSK 3 · L10": ["数学比历史难多了", "Les maths sont bien plus dures que l'histoire"],
+  "HSK 3 · L11": ["别忘了把空调关了", "N'oublie pas d'éteindre la climatisation"],
+  "HSK 3 · L12": ["把重要的东西放在我这儿吧", "Laisse-moi les choses importantes"],
+  "HSK 3 · L13": ["我是走回来的", "Je suis rentré à pied"],
+  "HSK 3 · L14": ["你把水果拿过来", "Apporte les fruits par ici"],
 };
 /* ---------- Expressions du début des supports (热身) ----------
    Demande de Daphnée (2026-11-14) : « je ne passe jamais en revue les
@@ -55,7 +63,12 @@ const LECONS_TITRES = {
    leçon les reprend dans sa page et dans « Réviser toute la leçon ».
    Trois existaient déjà dans vocab.json ; les six autres sont ajoutées ici,
    dans les sources pour survivre à l'ingestion (si la même fiche arrive par
-   vocab.json, c'est elle qui l'emporte). Leçons 3 et 7 : pas de support. */
+   vocab.json, c'est elle qui l'emporte). Leçons 3 et 7 : pas de support.
+   Depuis le 2026-12-03 (leçons 11 et suivantes), les fiches des dictons
+   s'écrivent dans vocab.json (thème Expressions) : seule la liste par leçon
+   ci-dessous reste à compléter ici, avec LECONS_MANUEL et LECONS_TITRES. Le
+   build refuse une leçon du HSK 3 relevée dans vocab/supports.json et absente
+   de LECONS_MANUEL. */
 const LECONS_DICTONS = {
   "HSK 3 · L1": ["大考大玩，小考小玩"],
   "HSK 3 · L2": ["上山容易下山难"],
@@ -65,6 +78,10 @@ const LECONS_DICTONS = {
   "HSK 3 · L8": ["站得高，看得远"],
   "HSK 3 · L9": ["三人行，必有我师"],
   "HSK 3 · L10": ["不可同日而语"],
+  "HSK 3 · L11": ["贵人多忘事"],
+  "HSK 3 · L12": ["早睡早起身体好"],
+  "HSK 3 · L13": ["礼轻情意重", "相濡以沫"],
+  "HSK 3 · L14": ["有朋自远方来，不亦乐乎", "志同道合", "先到先得"],
 };
 const DICTONS_MANUEL = [
   { hanzi: "大考大玩，小考小玩", pinyin: "dà kǎo dà wán, xiǎo kǎo xiǎo wán", fr: "gros examen, grosse détente ; petit examen, petite détente",

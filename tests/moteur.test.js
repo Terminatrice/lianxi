@@ -103,13 +103,18 @@ test("leçon du manuel : tous ses mots, y compris ceux pas encore rangés dans l
     return { n: cartes.length, parTheme, plage: leconsSeance({ lecon: "HSK 3 · L4–L6" }), seance: !!seance,
       etrangers: cartes.filter(c => c.theme !== l && !LECONS_MANUEL[l].includes(c.hanzi)).length,
       manquants: LECONS_MANUEL[l].filter(h => !cartes.some(c => c.hanzi === h)),
-      l10: leconCartes("HSK 3 · L10").length, aVenirL10: state.cards.filter(c => LECONS_MANUEL["HSK 3 · L10"].includes(c.hanzi) && /à venir$/.test(c.theme || "")).length };
+      l10: LECONS_MANUEL["HSK 3 · L10"].filter(h => leconCartes("HSK 3 · L10").some(c => c.hanzi === h)).length,
+      l10tout: leconCartes("HSK 3 · L10").length, nouveauL10: vocabNouveau("HSK 3 · L10").length, aVenirL10: state.cards.filter(c => LECONS_MANUEL["HSK 3 · L10"].includes(c.hanzi) && /à venir$/.test(c.theme || "")).length };
   });
   assert.deepEqual(r.plage, ["HSK 3 · L4", "HSK 3 · L5", "HSK 3 · L6"]);
   assert.ok(r.n >= r.parTheme && r.n > 0);
   assert.equal(r.etrangers, 0, "aucun mot hors du thème ou de la liste du manuel");
   assert.deepEqual(r.manquants, [], "tous les mots du support de la leçon 9");
   assert.equal(r.l10, 15, "les 15 mots du support de la leçon 10");
+  // 2026-12-03 : la leçon prend aussi les mots des dialogues et des exemples du support (audit des
+  // supports, 144 mots absents de l'app), en plus des 15 de la diapositive de vocabulaire.
+  assert.ok(r.l10tout >= 15, "la leçon 10 garde au moins les mots de sa diapositive de vocabulaire");
+  assert.equal(r.nouveauL10, 15, "« nouveau vocabulaire » reste la liste de la diapositive");
   assert.equal(r.aVenirL10, 0, "les mots de la leçon 10 ne sont plus « à venir »");
 });
 
