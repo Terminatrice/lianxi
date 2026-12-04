@@ -679,6 +679,61 @@ const PHRASES_SUPPORTS = {
       ["", "希望他能少一些会议，多一些休息，可以经常和我还有孩子在一起。", "xīwàng tā néng shǎo yìxiē huìyì, duō yìxiē xiūxi, kěyǐ jīngcháng hé wǒ hái yǒu háizi zài yìqǐ.", "J'espère qu'il aura moins de réunions et plus de repos, et qu'il pourra être souvent avec moi et notre enfant."],
     ]],
   ],
+  "HSK 3 · L14": [
+    ["Texte 1 · À la maison", [
+      ["周太太", "客人就要来了，你怎么还不打扫房间啊？", "kèrén jiù yào lái le, nǐ zěnme hái bù dǎsǎo fángjiān a?", "Les invités arrivent bientôt, pourquoi tu n'as toujours pas nettoyé la pièce ?"],
+      ["周明", "别着急，我让孩子们打扫呢，客人来的时候，他们会把房间打扫干净。", "bié zháojí, wǒ ràng háizimen dǎsǎo ne, kèrén lái de shíhou, tāmen huì bǎ fángjiān dǎsǎo gānjìng.", "Ne t'inquiète pas, j'ai demandé aux enfants de nettoyer. Quand les invités arriveront, la pièce sera impeccable."],
+      ["周太太", "那你也不能看电视啊。", "nà nǐ yě bù néng kàn diànshì a.", "Alors toi non plus tu ne peux pas regarder la télé."],
+      ["周明", "你让我做什么？", "nǐ ràng wǒ zuò shénme?", "Qu'est-ce que tu veux que je fasse ?"],
+      ["周太太", "先把茶和杯子放好，然后把冰箱里的西瓜拿出来。", "xiān bǎ chá hé bēizi fàng hǎo, ránhòu bǎ bīngxiāng lǐ de xīguā ná chūlai.", "Mets d'abord le thé et les tasses en place, puis sors la pastèque du frigo."],
+      ["周明", "太热了，我还是先把空调打开吧。", "tài rè le, wǒ háishi xiān bǎ kōngtiáo dǎkāi ba.", "Il fait trop chaud, je vais d'abord allumer la climatisation."],
+    ]],
+    ["Texte 2 · Au téléphone", [
+      ["同事", "你在忙什么呢？刚才打你的手机你也不接。", "nǐ zài máng shénme ne? gāngcái dǎ nǐ de shǒujī nǐ yě bù jiē.", "Qu'est-ce que tu fais ? Je t'ai appelé sur ton portable tout à l'heure et tu n'as pas répondu."],
+      ["小刚", "对不起，我刚洗了个澡，没听见。有什么事吗？", "duìbuqǐ, wǒ gāng xǐ le ge zǎo, méi tīngjiàn. yǒu shénme shì ma?", "Pardon, je viens de prendre une douche, je n'ai pas entendu. Il y a quelque chose ?"],
+      ["同事", "我想问问你公司里的一些事情。", "wǒ xiǎng wènwen nǐ gōngsī lǐ de yìxiē shìqing.", "Je voulais te demander quelques choses sur l'entreprise."],
+      ["小刚", "你先等一下，我去把电视关了。", "nǐ xiān děng yíxià, wǒ qù bǎ diànshì guān le.", "Attends un instant, je vais éteindre la télé."],
+      ["同事", "没关系，你先把电视节目看完吧，然后再给我回电话。", "méi guānxi, nǐ xiān bǎ diànshì jiémù kàn wán ba, ránhòu zài gěi wǒ huí diànhuà.", "Ce n'est pas grave, finis de regarder ton émission, et rappelle-moi après."],
+    ]],
+    ["Texte 3 · Chez Xiaoming", [
+      ["同学", "今晚的月亮真漂亮，像白色的盘子一样。", "jīnwǎn de yuèliang zhēn piàoliang, xiàng báisè de pánzi yíyàng.", "La lune ce soir est vraiment belle, comme une assiette blanche."],
+      ["小明", "是啊，外边也不刮风，我们坐在外边一边看月亮一边吃东西，怎么样？", "shì a, wàibian yě bù guāfēng, wǒmen zuò zài wàibian yìbiān kàn yuèliang yìbiān chī dōngxi, zěnmeyàng?", "Oui, et il n'y a pas de vent dehors. Si on s'asseyait dehors pour regarder la lune en mangeant, qu'en penses-tu ?"],
+      ["同学", "好啊，我先把桌椅搬出去，然后你把水果拿过来，我们听叔叔阿姨讲讲他们年轻时候的故事。", "hǎo a, wǒ xiān bǎ zhuōyǐ bān chūqu, ránhòu nǐ bǎ shuǐguǒ ná guòlai, wǒmen tīng shūshu āyí jiǎngjiang tāmen niánqīng shíhou de gùshi.", "D'accord, je sors d'abord la table et les chaises, puis tu apportes les fruits, et on écoutera oncle et tante raconter des histoires de leur jeunesse."],
+      ["小明", "太好了！记得给大山打个电话，让他马上过来。", "tài hǎo le! jìde gěi Dàshān dǎ ge diànhuà, ràng tā mǎshàng guòlai.", "Parfait ! N'oublie pas d'appeler Dashan pour lui dire de venir tout de suite."],
+      ["同学", "不用打了，你听外边的声音，一定是大山。", "bú yòng dǎ le, nǐ tīng wàibian de shēngyīn, yídìng shì Dàshān.", "Pas besoin de l'appeler, écoute le bruit dehors, ça doit être Dashan."],
+    ]],
+    ["Texte 4 · Le riz aux fruits", [
+      ["", "你吃过水果饭吗？你在饭馆的菜单上见过水果饭吗？你想学着做水果饭吗？", "nǐ chī guò shuǐguǒ fàn ma? nǐ zài fànguǎn de càidān shàng jiàn guò shuǐguǒ fàn ma? nǐ xiǎng xuézhe zuò shuǐguǒ fàn ma?", "As-tu déjà mangé du riz aux fruits ? L'as-tu déjà vu sur le menu d'un restaurant ? Aimerais-tu apprendre à le préparer ?"],
+      ["", "其实做水果饭很简单，先把米饭做好，然后再把一块块新鲜的水果放进去，水果饭就做好了。", "qíshí zuò shuǐguǒ fàn hěn jiǎndān, xiān bǎ mǐfàn zuò hǎo, ránhòu zài bǎ yí kuàikuài xīnxiān de shuǐguǒ fàng jìnqu, shuǐguǒ fàn jiù zuò hǎo le.", "En réalité, c'est très simple : on cuit d'abord le riz, puis on ajoute des morceaux de fruits frais, et le riz aux fruits est prêt."],
+      ["", "你可以做苹果饭、香蕉饭，要是你愿意，还可以做西瓜饭。", "nǐ kěyǐ zuò píngguǒ fàn, xiāngjiāo fàn, yàoshi nǐ yuànyì, hái kěyǐ zuò xīguā fàn.", "On peut le préparer à la pomme ou à la banane, et si on le souhaite, même à la pastèque."],
+      ["", "多吃新鲜水果对身体好。", "duō chī xīnxiān shuǐguǒ duì shēntǐ hǎo.", "Manger des fruits frais est bon pour la santé."],
+    ]],
+    ["Grammaire · 把 + résultat/direction", [
+      ["", "妈妈还没把饭做好呢。", "māma hái méi bǎ fàn zuò hǎo ne.", "Maman n'a pas encore fini de préparer le repas."],
+      ["", "请同学们把铅笔拿出来。", "qǐng tóngxuémen bǎ qiānbǐ ná chūlai.", "Sortez vos crayons, s'il vous plaît."],
+    ]],
+    ["Grammaire · 先……再/又……然后……", [
+      ["", "我先做作业，然后再吃饭。", "wǒ xiān zuò zuòyè, ránhòu zài chī fàn.", "Je fais d'abord mes devoirs, ensuite je mange."],
+      ["", "我先坐了一个小时公共汽车，又坐了一会儿地铁才到小刚家。", "wǒ xiān zuò le yí ge xiǎoshí gōnggòng qìchē, yòu zuò le yíhuìr dìtiě cái dào Xiǎogāng jiā.", "J'ai d'abord pris le bus pendant une heure, puis le métro un moment avant d'arriver chez Xiao Gang."],
+    ]],
+    ["Grammaire · 洗澡", [
+      ["", "我刚洗了个澡。", "wǒ gāng xǐ le ge zǎo.", "Je viens de prendre une douche."],
+      ["", "有些人喜欢一边洗澡一边唱歌。", "yǒuxiē rén xǐhuan yìbiān xǐzǎo yìbiān chàng gē.", "Certaines personnes aiment chanter en se douchant."],
+      ["", "晚上洗完澡后，我一般都会看会儿电视再睡觉。", "wǎnshang xǐ wán zǎo hòu, wǒ yìbān dōu huì kàn huìr diànshì zài shuìjiào.", "Le soir, après la douche, je regarde en général un peu la télé avant de dormir."],
+    ]],
+    ["Grammaire · 像", [
+      ["", "词典像是我们的小老师。", "cídiǎn xiàng shì wǒmen de xiǎo lǎoshī.", "Le dictionnaire est comme notre petit professeur."],
+      ["", "她的小脸像红苹果一样。", "tā de xiǎo liǎn xiàng hóng píngguǒ yíyàng.", "Son petit visage ressemble à une pomme rouge."],
+    ]],
+    ["Grammaire · 刮风", [
+      ["", "听说明天要刮大风。", "tīngshuō míngtiān yào guā dà fēng.", "On dit qu'il y aura beaucoup de vent demain."],
+      ["", "北京已经刮了三天风了。", "Běijīng yǐjīng guā le sān tiān fēng le.", "Cela fait déjà trois jours qu'il vente à Pékin."],
+    ]],
+    ["Grammaire · quantificateur redoublé (件件/个个)", [
+      ["", "这个商店的衣服件件都很漂亮。", "zhège shāngdiàn de yīfu jiànjiàn dōu hěn piàoliang.", "Dans ce magasin, chaque vêtement est très joli."],
+      ["", "听了他的话，一个个都站起来，然后走了。", "tīng le tā de huà, yígègè dōu zhàn qǐlai, ránhòu zǒu le.", "En entendant ses mots, tout le monde s'est levé un par un, puis est parti."],
+    ]],
+  ],
 };
 /* Les phrases d'une leçon, dans l'ordre du support, sans doublon. */
 function phrasesSupport(l) {
