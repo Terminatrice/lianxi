@@ -29,6 +29,9 @@ const LECONS_MANUEL = {
   "HSK 3 · L12": ["太阳", "西", "生气", "行李箱", "自己", "包", "发现", "护照", "起飞", "司机", "教", "画", "需要", "黑板"],
   "HSK 3 · L13": ["终于", "爷爷", "礼物", "奶奶", "遇到", "一边", "过去", "一般", "愿意", "起来", "应该", "生活", "校长", "坏", "经常"],
   "HSK 3 · L14": ["打扫", "干净", "然后", "冰箱", "洗澡", "节目", "月亮", "像", "盘子", "刮风", "叔叔", "阿姨", "故事", "声音", "菜单", "简单", "香蕉"],
+  "HSK 3 · L15": ["留学", "水平", "提高", "练习", "完成", "句子", "其他", "发", "要求", "注意", "上网", "除了", "新闻", "花", "极", "节日", "举行", "世界", "街道", "各", "文化"],
+  "HSK 3 · L16": ["城市", "如果", "认为", "皮鞋", "帽子", "长", "可爱", "米", "公斤", "鼻子", "头发", "检查", "刷牙", "关系", "别人", "词语"],
+  "HSK 3 · L17": ["请假", "一共", "邻居", "后来", "爱好", "办法", "饱", "为了", "决定", "选择", "冬天", "必须", "根据", "情况", "口", "渴"],
 };
 /* Première leçon du manuel qui introduit chaque mot. */
 const LECON_DU_MOT = {};
@@ -54,6 +57,9 @@ const LECONS_TITRES = {
   "HSK 3 · L12": ["把重要的东西放在我这儿吧", "Laisse-moi les choses importantes"],
   "HSK 3 · L13": ["我是走回来的", "Je suis rentré à pied"],
   "HSK 3 · L14": ["你把水果拿过来", "Apporte les fruits par ici"],
+  "HSK 3 · L15": ["其他都没什么问题", "Tout le reste ne pose aucun problème"],
+  "HSK 3 · L16": ["我现在累得下了班就想睡觉", "Je suis si fatigué que je veux dormir dès la sortie du travail"],
+  "HSK 3 · L17": ["谁都有办法看好你的“病”", "Tout le monde a un moyen de soigner ta « maladie »"],
 };
 /* ---------- Expressions du début des supports (热身) ----------
    Demande de Daphnée (2026-11-14) : « je ne passe jamais en revue les
@@ -82,6 +88,8 @@ const LECONS_DICTONS = {
   "HSK 3 · L12": ["早睡早起身体好"],
   "HSK 3 · L13": ["礼轻情意重", "相濡以沫"],
   "HSK 3 · L14": ["有朋自远方来，不亦乐乎", "志同道合", "先到先得"],
+  "HSK 3 · L15": ["一是一，二是二"],
+  "HSK 3 · L17": ["早睡早起身体好"],
 };
 const DICTONS_MANUEL = [
   { hanzi: "大考大玩，小考小玩", pinyin: "dà kǎo dà wán, xiǎo kǎo xiǎo wán", fr: "gros examen, grosse détente ; petit examen, petite détente",

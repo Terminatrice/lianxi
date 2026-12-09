@@ -1,4 +1,4 @@
-/* ---------- Phrases en escalier des leçons 7 à 14 du HSK 3 ----------
+/* ---------- Phrases en escalier des leçons 7 à 17 du HSK 3 ----------
    Demande de Daphnée (2026-11-14) : remettre le bouton « phrases longues »
    dans l'onglet Cours. Les leçons 7 à 10 n'avaient aucune phrase en escalier
    (vocab/escaliers.json s'arrête à la leçon 6). Celles-ci reprennent les
@@ -6,7 +6,8 @@
    vocabulaire, faute de support). Les leçons 11 à 14 ont été ajoutées le
    2026-12-09 (demande de Daphnée : les dernières leçons n'avaient pas le
    bouton « Construire des phrases longues »), sur les phrases de
-   02-phrases-supports.js. Même format que vocab/escaliers.json : les
+   02-phrases-supports.js ; les leçons 15 à 17 l'ont été le même jour.
+   Même format que vocab/escaliers.json : les
    blocs dans l'ordre de la phrase finale, chaque étape est une phrase correcte,
    la dernière est la phrase visée.
    Gardées dans les sources pour survivre à l'ingestion automatique ; si une
@@ -231,6 +232,93 @@ const ESCALIERS_MANUEL = [
       { hanzi: "我把电视关了。", pinyin: "wǒ bǎ diànshì guān le.", fr: "J'éteins la télé.", ajout: "Le noyau : 把 bǎ place l'objet 电视 diànshì devant le verbe 关了 guān le." },
       { hanzi: "我去把电视关了。", pinyin: "wǒ qù bǎ diànshì guān le.", fr: "Je vais éteindre la télé.", ajout: "去 qù se place AVANT 把 bǎ : « aller faire » quelque chose, puis la construction en 把." },
       { hanzi: "你先等一下，我去把电视关了。", pinyin: "nǐ xiān děng yíxià, wǒ qù bǎ diànshì guān le.", fr: "Attends un instant, je vais éteindre la télé.", ajout: "Une première demande s'ajoute : 你先等一下 nǐ xiān děng yíxià, avec 先 xiān, « d'abord », et 一下 yíxià pour adoucir." },
+    ] },
+  { id: "manuel-l15-chule-yingyu", lecon: "HSK 3 · L15",
+    blocs: [["除了", "chúle", "à part", "LIEN"], ["汉语", "Hànyǔ", "le chinois", "QUOI"], ["以外", "yǐwài", "(en plus)", "LIEN"], ["我", "wǒ", "je", "QUI"], ["还", "hái", "aussi", "DEGRÉ"], ["会", "huì", "savoir", "ACTION"], ["说英语", "shuō Yīngyǔ", "parler anglais", "ACTION"]],
+    etapes: [
+      { hanzi: "我会说英语。", pinyin: "wǒ huì shuō Yīngyǔ.", fr: "Je sais parler anglais.", ajout: "Le noyau : QUI + 会 huì + 说英语 shuō Yīngyǔ." },
+      { hanzi: "我还会说英语。", pinyin: "wǒ hái huì shuō Yīngyǔ.", fr: "Je parle aussi anglais.", ajout: "还 hái devant le verbe dit « en plus » : il annonce qu'une autre chose a déjà été citée." },
+      { hanzi: "除了汉语以外，我还会说英语。", pinyin: "chúle Hànyǔ yǐwài, wǒ hái huì shuō Yīngyǔ.", fr: "En plus du chinois, je parle aussi anglais.", ajout: "除了…以外 chúle… yǐwài encadre ce qu'on cite d'abord, ici 汉语 Hànyǔ, et la phrase principale garde 还 hái." },
+    ] },
+  { id: "manuel-l15-tianqi-leng-jile", lecon: "HSK 3 · L15",
+    blocs: [["今天", "jīntiān", "aujourd'hui", "QUAND"], ["天气", "tiānqì", "le temps", "QUI"], ["冷", "lěng", "froid", "ACTION"], ["极了", "jí le", "extrêmement", "DEGRÉ"]],
+    etapes: [
+      { hanzi: "天气冷。", pinyin: "tiānqì lěng.", fr: "Il fait froid.", ajout: "Le noyau : 天气 tiānqì + l'adjectif 冷 lěng, sans 很 hěn." },
+      { hanzi: "今天天气冷。", pinyin: "jīntiān tiānqì lěng.", fr: "Aujourd'hui, il fait froid.", ajout: "QUAND : 今天 jīntiān en tête de phrase." },
+      { hanzi: "今天天气冷极了。", pinyin: "jīntiān tiānqì lěng jí le.", fr: "Il fait extrêmement froid aujourd'hui.", ajout: "极了 jí le se colle APRÈS l'adjectif : 冷极了 lěng jí le, « froid au plus haut point »." },
+    ] },
+  { id: "manuel-l15-mei-shenme-wenti", lecon: "HSK 3 · L15",
+    blocs: [["你", "nǐ", "tu", "QUI"], ["写得", "xiě de", "écris", "ACTION"], ["很好", "hěn hǎo", "très bien", "DEGRÉ"], ["没", "méi", "il n'y a pas", "NÉGATION"], ["什么", "shénme", "de particulier", "DEGRÉ"], ["问题", "wèntí", "problème", "QUOI"]],
+    etapes: [
+      { hanzi: "没问题。", pinyin: "méi wèntí.", fr: "Pas de problème.", ajout: "Le noyau : 没 méi + le nom 问题 wèntí." },
+      { hanzi: "没什么问题。", pinyin: "méi shénme wèntí.", fr: "Il n'y a pas de problème particulier.", ajout: "什么 shénme glissé entre 没 méi et le nom ne pose plus de question : il adoucit, « pas de problème à signaler »." },
+      { hanzi: "你写得很好，没什么问题。", pinyin: "nǐ xiě de hěn hǎo, méi shénme wèntí.", fr: "Tu écris très bien, il n'y a aucun problème.", ajout: "Une première partie 你写得很好 nǐ xiě de hěn hǎo donne la raison, séparée par une virgule." },
+    ] },
+  { id: "manuel-l15-you-meiyou-shenme", lecon: "HSK 3 · L15",
+    blocs: [["这个饭馆", "zhège fànguǎn", "ce restaurant", "OÙ"], ["有没有", "yǒu méiyǒu", "y a-t-il", "ACTION"], ["什么", "shénme", "quelque", "DEGRÉ"], ["特别好吃的", "tèbié hǎochī de", "particulièrement bon", "DEGRÉ"], ["菜", "cài", "plats", "QUOI"]],
+    etapes: [
+      { hanzi: "这个饭馆有好吃的菜。", pinyin: "zhège fànguǎn yǒu hǎochī de cài.", fr: "Ce restaurant a de bons plats.", ajout: "Le noyau : OÙ + 有 yǒu + ce qu'on y trouve, 好吃的菜 hǎochī de cài." },
+      { hanzi: "这个饭馆有没有好吃的菜？", pinyin: "zhège fànguǎn yǒu méiyǒu hǎochī de cài?", fr: "Ce restaurant a-t-il de bons plats ?", ajout: "有没有 yǒu méiyǒu pose la question : le verbe et sa négation côte à côte, sans 吗 ma." },
+      { hanzi: "这个饭馆有没有什么好吃的菜？", pinyin: "zhège fànguǎn yǒu méiyǒu shénme hǎochī de cài?", fr: "Ce restaurant a-t-il quelque chose de bon ?", ajout: "什么 shénme après 有没有 yǒu méiyǒu veut dire « quelque » : on demande s'il existe quelque chose de ce genre." },
+      { hanzi: "这个饭馆有没有什么特别好吃的菜？", pinyin: "zhège fànguǎn yǒu méiyǒu shénme tèbié hǎochī de cài?", fr: "Ce restaurant a-t-il des plats particulièrement bons ?", ajout: "特别 tèbié devant 好吃 hǎochī : « particulièrement bon », toujours avant le nom, avec 的 de." },
+    ] },
+  { id: "manuel-l16-ruguo-wo-jiu-mai", lecon: "HSK 3 · L16",
+    blocs: [["如果", "rúguǒ", "si", "LIEN"], ["你喜欢", "nǐ xǐhuan", "ça te plaît", "QUOI"], ["我", "wǒ", "je", "QUI"], ["就", "jiù", "alors", "LIEN"], ["给你", "gěi nǐ", "pour toi", "À QUI"], ["买", "mǎi", "acheter", "ACTION"]],
+    etapes: [
+      { hanzi: "我给你买。", pinyin: "wǒ gěi nǐ mǎi.", fr: "Je te l'achète.", ajout: "Le noyau : QUI + 给你 gěi nǐ + le verbe 买 mǎi." },
+      { hanzi: "我就给你买。", pinyin: "wǒ jiù gěi nǐ mǎi.", fr: "Alors, je te l'achète.", ajout: "就 jiù se place juste après QUI : il annonce la conséquence." },
+      { hanzi: "如果你喜欢，我就给你买。", pinyin: "rúguǒ nǐ xǐhuan, wǒ jiù gěi nǐ mǎi.", fr: "Si ça te plaît, je te l'achète.", ajout: "如果 rúguǒ ouvre la condition 你喜欢 nǐ xǐhuan ; 就 jiù introduit la suite dans la seconde moitié." },
+    ] },
+  { id: "manuel-l16-mang-de-meishijian", lecon: "HSK 3 · L16",
+    blocs: [["人们", "rénmen", "les gens", "QUI"], ["忙", "máng", "occupé", "ACTION"], ["得", "de", "au point que", "LIEN"], ["没时间", "méi shíjiān", "pas le temps", "NÉGATION"], ["跟别人", "gēn biérén", "avec les autres", "AVEC QUI"], ["见面", "jiànmiàn", "se voir", "ACTION"]],
+    etapes: [
+      { hanzi: "人们很忙。", pinyin: "rénmen hěn máng.", fr: "Les gens sont occupés.", ajout: "Le noyau : QUI + 很 hěn + l'adjectif 忙 máng." },
+      { hanzi: "人们忙得没时间。", pinyin: "rénmen máng de méi shíjiān.", fr: "Les gens sont si occupés qu'ils n'ont pas le temps.", ajout: "得 de après l'adjectif introduit la conséquence : 没时间 méi shíjiān. 很 hěn disparaît." },
+      { hanzi: "人们忙得没时间跟别人见面。", pinyin: "rénmen máng de méi shíjiān gēn biérén jiànmiàn.", fr: "Les gens sont si occupés qu'ils n'ont pas le temps de voir d'autres personnes.", ajout: "La conséquence se précise : 跟别人见面 gēn biérén jiànmiàn, « se voir avec les autres », avec 跟别人 gēn biérén devant le verbe." },
+    ] },
+  { id: "manuel-l16-bizi-xiaoxiao-de", lecon: "HSK 3 · L16",
+    blocs: [["他", "tā", "il", "QUI"], ["鼻子", "bízi", "le nez", "QUOI"], ["小小的", "xiǎoxiǎo de", "tout petit", "DEGRÉ"], ["长得", "zhǎng de", "avoir l'allure", "ACTION"], ["像谁", "xiàng shéi", "ressembler à qui", "ACTION"]],
+    etapes: [
+      { hanzi: "他鼻子小。", pinyin: "tā bízi xiǎo.", fr: "Son nez est petit.", ajout: "Le noyau : QUI + la partie du corps 鼻子 bízi + l'adjectif 小 xiǎo." },
+      { hanzi: "他鼻子小小的。", pinyin: "tā bízi xiǎoxiǎo de.", fr: "Il a un tout petit nez.", ajout: "L'adjectif se répète, 小小 xiǎoxiǎo, puis 的 de à la fin : la description prend du relief." },
+      { hanzi: "他鼻子小小的，长得像谁？", pinyin: "tā bízi xiǎoxiǎo de, zhǎng de xiàng shéi?", fr: "Il a un petit nez : à qui ressemble-t-il ?", ajout: "Une question s'ajoute : 长得像谁 zhǎng de xiàng shéi, avec 得 de entre le verbe et ce qui le décrit." },
+    ] },
+  { id: "manuel-l16-hao-ji-kuai-dangao", lecon: "HSK 3 · L16",
+    blocs: [["他", "tā", "il", "QUI"], ["一个人", "yí ge rén", "à lui seul", "COMMENT"], ["吃了", "chī le", "a mangé", "ACTION"], ["好几块", "hǎo jǐ kuài", "plusieurs parts", "COMBIEN"], ["蛋糕", "dàngāo", "gâteau", "QUOI"]],
+    etapes: [
+      { hanzi: "他吃了蛋糕。", pinyin: "tā chī le dàngāo.", fr: "Il a mangé du gâteau.", ajout: "Le noyau : QUI + 吃了 chī le + 蛋糕 dàngāo." },
+      { hanzi: "他吃了几块蛋糕。", pinyin: "tā chī le jǐ kuài dàngāo.", fr: "Il a mangé quelques parts de gâteau.", ajout: "COMBIEN : 几块 jǐ kuài, un petit nombre avec son classificateur 块 kuài." },
+      { hanzi: "他吃了好几块蛋糕。", pinyin: "tā chī le hǎo jǐ kuài dàngāo.", fr: "Il a mangé plusieurs parts de gâteau.", ajout: "好 hǎo devant 几 jǐ renforce : « bien plus que quelques ». Le nombre n'est plus une question." },
+      { hanzi: "他一个人吃了好几块蛋糕。", pinyin: "tā yí ge rén chī le hǎo jǐ kuài dàngāo.", fr: "À lui seul, il a mangé plusieurs parts de gâteau.", ajout: "COMMENT : 一个人 yí ge rén, « à lui seul », se place avant le verbe." },
+    ] },
+  { id: "manuel-l17-yigong-qing-liang-tian-jia", lecon: "HSK 3 · L17",
+    blocs: [["我", "wǒ", "je", "QUI"], ["一共", "yígòng", "en tout", "COMBIEN"], ["想", "xiǎng", "vouloir", "ACTION"], ["请", "qǐng", "demander", "ACTION"], ["两天", "liǎng tiān", "deux jours", "COMBIEN"], ["假", "jià", "un congé", "QUOI"]],
+    etapes: [
+      { hanzi: "我想请假。", pinyin: "wǒ xiǎng qǐngjià.", fr: "Je voudrais prendre congé.", ajout: "Le noyau : 想 xiǎng + 请假 qǐngjià, « demander un congé »." },
+      { hanzi: "我想请两天假。", pinyin: "wǒ xiǎng qǐng liǎng tiān jià.", fr: "Je voudrais prendre deux jours de congé.", ajout: "COMBIEN : la durée 两天 liǎng tiān s'insère DANS le mot, entre 请 qǐng et 假 jià." },
+      { hanzi: "我一共想请两天假。", pinyin: "wǒ yígòng xiǎng qǐng liǎng tiān jià.", fr: "Je voudrais prendre deux jours de congé en tout.", ajout: "一共 yígòng, « en tout », se place devant 想 xiǎng et fait le total." },
+    ] },
+  { id: "manuel-l17-zenme-qu-dou-keyi", lecon: "HSK 3 · L17",
+    blocs: [["我们", "wǒmen", "nous", "QUI"], ["怎么", "zěnme", "de n'importe quelle façon", "COMMENT"], ["去", "qù", "aller", "ACTION"], ["公园", "gōngyuán", "au parc", "OÙ"], ["都", "dōu", "dans tous les cas", "DEGRÉ"], ["可以", "kěyǐ", "c'est possible", "RÉSULTAT"]],
+    etapes: [
+      { hanzi: "我们去公园。", pinyin: "wǒmen qù gōngyuán.", fr: "Nous allons au parc.", ajout: "Le noyau : QUI + 去 qù + le lieu 公园 gōngyuán." },
+      { hanzi: "我们去公园都可以。", pinyin: "wǒmen qù gōngyuán dōu kěyǐ.", fr: "Aller au parc, ça convient dans tous les cas.", ajout: "都可以 dōu kěyǐ à la fin : « dans tous les cas, c'est possible »." },
+      { hanzi: "我们怎么去公园都可以。", pinyin: "wǒmen zěnme qù gōngyuán dōu kěyǐ.", fr: "On peut aller au parc comme on veut.", ajout: "怎么 zěnme devant le verbe, avec 都 dōu après : le mot interrogatif ne pose plus de question, il veut dire « de n'importe quelle façon »." },
+    ] },
+  { id: "manuel-l17-duanlian-duanlian", lecon: "HSK 3 · L17",
+    blocs: [["我", "wǒ", "je", "QUI"], ["真", "zhēn", "vraiment", "DEGRÉ"], ["应该", "yīnggāi", "devoir", "ACTION"], ["多", "duō", "plus", "DEGRÉ"], ["锻炼锻炼", "duànliàn duànliàn", "faire de l'exercice", "ACTION"]],
+    etapes: [
+      { hanzi: "我锻炼锻炼。", pinyin: "wǒ duànliàn duànliàn.", fr: "Je vais faire un peu d'exercice.", ajout: "Le noyau : le verbe de deux syllabes se répète en bloc, 锻炼锻炼 duànliàn duànliàn : l'action devient légère." },
+      { hanzi: "我应该锻炼锻炼。", pinyin: "wǒ yīnggāi duànliàn duànliàn.", fr: "Je devrais faire un peu d'exercice.", ajout: "应该 yīnggāi devant le verbe répété dit l'obligation." },
+      { hanzi: "我应该多锻炼锻炼。", pinyin: "wǒ yīnggāi duō duànliàn duànliàn.", fr: "Je devrais faire un peu plus d'exercice.", ajout: "多 duō devant le verbe dit « davantage »." },
+      { hanzi: "我真应该多锻炼锻炼。", pinyin: "wǒ zhēn yīnggāi duō duànliàn duànliàn.", fr: "Je devrais vraiment faire plus d'exercice.", ajout: "真 zhēn devant 应该 yīnggāi insiste : « vraiment »." },
+    ] },
+  { id: "manuel-l17-bixu-genju-jiankang", lecon: "HSK 3 · L17",
+    blocs: [["必须", "bìxū", "il faut", "DEGRÉ"], ["根据", "gēnjù", "en fonction de", "COMMENT"], ["自己的", "zìjǐ de", "de sa propre", "COMMENT"], ["健康情况", "jiànkāng qíngkuàng", "état de santé", "COMMENT"], ["运动", "yùndòng", "faire du sport", "ACTION"]],
+    etapes: [
+      { hanzi: "必须运动。", pinyin: "bìxū yùndòng.", fr: "Il faut faire du sport.", ajout: "Le noyau : 必须 bìxū devant le verbe dit l'obligation." },
+      { hanzi: "必须根据健康情况运动。", pinyin: "bìxū gēnjù jiànkāng qíngkuàng yùndòng.", fr: "Il faut faire du sport en fonction de sa santé.", ajout: "COMMENT : 根据健康情况 gēnjù jiànkāng qíngkuàng, « en fonction de l'état de santé », se place avant le verbe." },
+      { hanzi: "必须根据自己的健康情况运动。", pinyin: "bìxū gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng.", fr: "Il faut faire du sport en fonction de sa propre condition physique.", ajout: "自己的 zìjǐ de, « sa propre », précise de quelle santé il s'agit." },
     ] },
 ];
 {
