@@ -1,9 +1,12 @@
-/* ---------- Phrases en escalier des leçons 7 à 10 du HSK 3 ----------
+/* ---------- Phrases en escalier des leçons 7 à 14 du HSK 3 ----------
    Demande de Daphnée (2026-11-14) : remettre le bouton « phrases longues »
    dans l'onglet Cours. Les leçons 7 à 10 n'avaient aucune phrase en escalier
    (vocab/escaliers.json s'arrête à la leçon 6). Celles-ci reprennent les
    dialogues des supports du Drive (leçon 7 : phrases bâties sur son
-   vocabulaire, faute de support). Même format que vocab/escaliers.json : les
+   vocabulaire, faute de support). Les leçons 11 à 14 ont été ajoutées le
+   2026-12-09 (demande de Daphnée : les dernières leçons n'avaient pas le
+   bouton « Construire des phrases longues »), sur les phrases de
+   02-phrases-supports.js. Même format que vocab/escaliers.json : les
    blocs dans l'ordre de la phrase finale, chaque étape est une phrase correcte,
    la dernière est la phrase visée.
    Gardées dans les sources pour survivre à l'ingestion automatique ; si une
@@ -111,6 +114,123 @@ const ESCALIERS_MANUEL = [
       { hanzi: "我每天学习汉语。", pinyin: "wǒ měitiān xuéxí Hànyǔ.", fr: "J'étudie le chinois tous les jours.", ajout: "Le noyau : QUI + QUAND + verbe + QUOI." },
       { hanzi: "我每天学习两个小时汉语。", pinyin: "wǒ měitiān xuéxí liǎng ge xiǎoshí Hànyǔ.", fr: "J'étudie le chinois deux heures par jour.", ajout: "COMBIEN de temps : la durée se glisse entre le verbe et la matière, 学习两个小时汉语." },
       { hanzi: "我每天学习一两个小时汉语。", pinyin: "wǒ měitiān xuéxí yì liǎng ge xiǎoshí Hànyǔ.", fr: "J'étudie le chinois une heure ou deux par jour.", ajout: "Deux chiffres qui se suivent, 一两 yì liǎng, donnent une quantité approximative." },
+    ] },
+  { id: "manuel-l11-ba-kongtiao-guan", lecon: "HSK 3 · L11",
+    blocs: [["会议", "huìyì", "la réunion", "QUAND"], ["结束", "jiéshù", "se terminer", "QUAND"], ["后", "hòu", "après", "QUAND"], ["别", "bié", "ne pas", "NÉGATION"], ["忘了", "wàng le", "oublier", "ACTION"],
+      ["把", "bǎ", "(objet devant le verbe)", "LIEN"], ["空调", "kōngtiáo", "la climatisation", "QUOI"], ["关了", "guān le", "éteindre", "ACTION"]],
+    etapes: [
+      { hanzi: "把空调关了。", pinyin: "bǎ kōngtiáo guān le.", fr: "Éteins la climatisation.", ajout: "Le noyau : 把 bǎ place l'objet 空调 kōngtiáo devant le verbe, et le verbe garde 了 le : l'action est menée à terme." },
+      { hanzi: "别忘了把空调关了。", pinyin: "bié wàng le bǎ kōngtiáo guān le.", fr: "N'oublie pas d'éteindre la climatisation.", ajout: "NÉGATION : 别忘了 bié wàng le se met AVANT 把 bǎ, jamais entre 把 et son objet." },
+      { hanzi: "会议结束后，别忘了把空调关了。", pinyin: "huìyì jiéshù hòu, bié wàng le bǎ kōngtiáo guān le.", fr: "Une fois la réunion terminée, n'oublie pas d'éteindre la climatisation.", ajout: "QUAND : 会议结束后 huìyì jiéshù hòu, « une fois la réunion terminée », ouvre la phrase." },
+    ] },
+  { id: "manuel-l11-zuoyou-dianhua", lecon: "HSK 3 · L11",
+    blocs: [["王经理", "Wáng jīnglǐ", "le directeur Wang", "QUI"], ["两点", "liǎng diǎn", "deux heures", "QUAND"], ["左右", "zuǒyòu", "environ", "QUAND"], ["来了", "lái le", "est arrivé", "ACTION"],
+      ["个", "ge", "un", "COMBIEN"], ["电话", "diànhuà", "appel", "QUOI"]],
+    etapes: [
+      { hanzi: "王经理来了个电话。", pinyin: "Wáng jīnglǐ lái le ge diànhuà.", fr: "Le directeur Wang a appelé.", ajout: "Le noyau : 来了个电话 lái le ge diànhuà, « un appel est arrivé », avec 个 ge entre 了 le et le nom." },
+      { hanzi: "王经理两点来了个电话。", pinyin: "Wáng jīnglǐ liǎng diǎn lái le ge diànhuà.", fr: "Le directeur Wang a appelé à deux heures.", ajout: "QUAND : l'heure 两点 liǎng diǎn se place devant le verbe." },
+      { hanzi: "王经理两点左右来了个电话。", pinyin: "Wáng jīnglǐ liǎng diǎn zuǒyòu lái le ge diànhuà.", fr: "Le directeur Wang a appelé vers deux heures.", ajout: "左右 zuǒyòu se colle APRÈS l'heure : 两点左右 liǎng diǎn zuǒyòu, « vers deux heures »." },
+    ] },
+  { id: "manuel-l11-hai-cha-kuaizi", lecon: "HSK 3 · L11",
+    blocs: [["这里", "zhèlǐ", "ici", "OÙ"], ["还差", "hái chà", "il manque encore", "ACTION"], ["一双", "yì shuāng", "une paire", "COMBIEN"], ["筷子", "kuàizi", "de baguettes", "QUOI"],
+      ["你", "nǐ", "toi", "QUI"], ["去拿", "qù ná", "aller chercher", "ACTION"], ["一下", "yíxià", "un instant", "COMBIEN"]],
+    etapes: [
+      { hanzi: "还差一双筷子。", pinyin: "hái chà yì shuāng kuàizi.", fr: "Il manque encore une paire de baguettes.", ajout: "Le noyau : 还差 hái chà + la quantité qui manque, ici 一双 yì shuāng, le classificateur des paires." },
+      { hanzi: "这里还差一双筷子。", pinyin: "zhèlǐ hái chà yì shuāng kuàizi.", fr: "Ici, il manque encore une paire de baguettes.", ajout: "OÙ : 这里 zhèlǐ en tête de phrase, comme point de départ." },
+      { hanzi: "这里还差一双筷子，你去拿一下。", pinyin: "zhèlǐ hái chà yì shuāng kuàizi, nǐ qù ná yíxià.", fr: "Il manque une paire de baguettes ici, va en chercher.", ajout: "Une seconde phrase donne la suite : 去拿 qù ná, « aller chercher », et 一下 yíxià adoucit la demande." },
+    ] },
+  { id: "manuel-l11-xiguan-diannao", lecon: "HSK 3 · L11",
+    blocs: [["我", "wǒ", "je", "QUI"], ["已经", "yǐjīng", "déjà", "DEGRÉ"], ["习惯", "xíguàn", "être habitué à", "ACTION"], ["用电脑", "yòng diànnǎo", "avec l'ordinateur", "COMMENT"],
+      ["学习", "xuéxí", "étudier", "ACTION"], ["和", "hé", "et", "LIEN"], ["工作", "gōngzuò", "travailler", "ACTION"], ["了", "le", "c'est acquis", "FIN"]],
+    etapes: [
+      { hanzi: "我习惯用电脑。", pinyin: "wǒ xíguàn yòng diànnǎo.", fr: "Je suis habitué à utiliser l'ordinateur.", ajout: "Le noyau : 习惯 xíguàn + ce à quoi on est habitué, ici le verbe 用电脑 yòng diànnǎo." },
+      { hanzi: "我习惯用电脑学习和工作。", pinyin: "wǒ xíguàn yòng diànnǎo xuéxí hé gōngzuò.", fr: "Je suis habitué à étudier et à travailler sur ordinateur.", ajout: "Deux verbes reliés par 和 hé : 学习和工作 xuéxí hé gōngzuò, après 用电脑 yòng diànnǎo, « avec l'ordinateur »." },
+      { hanzi: "我已经习惯用电脑学习和工作了。", pinyin: "wǒ yǐjīng xíguàn yòng diànnǎo xuéxí hé gōngzuò le.", fr: "Je suis déjà habitué à étudier et à travailler sur ordinateur.", ajout: "已经 yǐjīng devant 习惯 xíguàn et 了 le à la fin : l'habitude est déjà prise." },
+    ] },
+  { id: "manuel-l12-hen-rongyi-jiu-zhaodao", lecon: "HSK 3 · L12",
+    blocs: [["我", "wǒ", "je", "QUI"], ["很容易", "hěn róngyì", "très facilement", "COMMENT"], ["就", "jiù", "tout de suite", "DEGRÉ"], ["找到了", "zhǎodào le", "ai trouvé", "ACTION"], ["他的家", "tā de jiā", "sa maison", "QUOI"]],
+    etapes: [
+      { hanzi: "我找到了他的家。", pinyin: "wǒ zhǎodào le tā de jiā.", fr: "J'ai trouvé sa maison.", ajout: "Le noyau : QUI + 找到了 zhǎodào le + ce qu'on trouve." },
+      { hanzi: "我就找到了他的家。", pinyin: "wǒ jiù zhǎodào le tā de jiā.", fr: "J'ai trouvé sa maison tout de suite.", ajout: "就 jiù se met juste devant le verbe : ça s'est fait vite, sans détour." },
+      { hanzi: "我很容易就找到了他的家。", pinyin: "wǒ hěn róngyì jiù zhǎodào le tā de jiā.", fr: "J'ai trouvé sa maison très facilement.", ajout: "COMMENT : 很容易 hěn róngyì se place avant 就 jiù, qui reste collé au verbe." },
+    ] },
+  { id: "manuel-l12-lai-jichang-cai-faxian", lecon: "HSK 3 · L12",
+    blocs: [["来机场的路上", "lái jīchǎng de lùshang", "sur le chemin de l'aéroport", "QUAND"], ["我", "wǒ", "je", "QUI"], ["才", "cái", "seulement alors", "DEGRÉ"], ["发现", "fāxiàn", "m'apercevoir", "ACTION"],
+      ["忘记", "wàngjì", "avoir oublié", "ACTION"], ["带", "dài", "emporter", "ACTION"], ["护照", "hùzhào", "le passeport", "QUOI"], ["了", "le", "c'est fait", "FIN"]],
+    etapes: [
+      { hanzi: "我忘记带护照了。", pinyin: "wǒ wàngjì dài hùzhào le.", fr: "J'ai oublié d'emporter mon passeport.", ajout: "Le noyau : 忘记 wàngjì + le verbe oublié, ici 带 dài, et 了 le à la fin." },
+      { hanzi: "我才发现忘记带护照了。", pinyin: "wǒ cái fāxiàn wàngjì dài hùzhào le.", fr: "Je viens seulement de m'apercevoir que j'ai oublié mon passeport.", ajout: "才 cái devant 发现 fāxiàn : la prise de conscience arrive tard, plus tard que prévu." },
+      { hanzi: "来机场的路上我才发现忘记带护照了。", pinyin: "lái jīchǎng de lùshang wǒ cái fāxiàn wàngjì dài hùzhào le.", fr: "C'est seulement en route vers l'aéroport que je me suis aperçu que j'avais oublié mon passeport.", ajout: "QUAND : 来机场的路上 lái jīchǎng de lùshang, « sur le chemin de l'aéroport », ouvre la phrase et dit à quel moment 才 cái s'applique." },
+    ] },
+  { id: "manuel-l12-ba-zhaopian-fang-zai", lecon: "HSK 3 · L12",
+    blocs: [["我", "wǒ", "je", "QUI"], ["把", "bǎ", "(objet devant le verbe)", "LIEN"], ["照片", "zhàopiàn", "la photo", "QUOI"], ["放", "fàng", "mettre", "ACTION"], ["在你包里", "zài nǐ bāo li", "dans ton sac", "OÙ"], ["了", "le", "c'est fait", "FIN"]],
+    etapes: [
+      { hanzi: "我把照片放了。", pinyin: "wǒ bǎ zhàopiàn fàng le.", fr: "J'ai mis la photo.", ajout: "Le noyau : 把 bǎ + l'objet 照片 zhàopiàn + le verbe 放 fàng + 了 le." },
+      { hanzi: "我把照片放在包里了。", pinyin: "wǒ bǎ zhàopiàn fàng zài bāo li le.", fr: "J'ai mis la photo dans le sac.", ajout: "OÙ : 在包里 zài bāo li se colle APRÈS le verbe 放 fàng : avec 把, le lieu d'arrivée suit toujours le verbe." },
+      { hanzi: "我把照片放在你包里了。", pinyin: "wǒ bǎ zhàopiàn fàng zài nǐ bāo li le.", fr: "J'ai mis la photo dans ton sac.", ajout: "你 nǐ précise le sac : 你包里 nǐ bāo li, « dans ton sac »." },
+    ] },
+  { id: "manuel-l12-ba-shu-dai-gei", lecon: "HSK 3 · L12",
+    blocs: [["你", "nǐ", "toi", "QUI"], ["帮我", "bāng wǒ", "aide-moi (à ma place)", "À QUI"], ["把", "bǎ", "(objet devant le verbe)", "LIEN"], ["这本书", "zhè běn shū", "ce livre", "QUOI"], ["带", "dài", "apporter", "ACTION"], ["给小刚", "gěi Xiǎogāng", "à Xiaogang", "À QUI"]],
+    etapes: [
+      { hanzi: "把书带给小刚。", pinyin: "bǎ shū dài gěi Xiǎogāng.", fr: "Apporte le livre à Xiaogang.", ajout: "Le noyau : 把 bǎ + l'objet + 带给 dài gěi + la personne qui reçoit : 给 gěi suit le verbe et introduit le destinataire." },
+      { hanzi: "把这本书带给小刚。", pinyin: "bǎ zhè běn shū dài gěi Xiǎogāng.", fr: "Apporte ce livre à Xiaogang.", ajout: "QUOI : 这本书 zhè běn shū, avec le classificateur 本 běn, précise de quel livre il s'agit." },
+      { hanzi: "你帮我把这本书带给小刚。", pinyin: "nǐ bāng wǒ bǎ zhè běn shū dài gěi Xiǎogāng.", fr: "Apporte ce livre à Xiaogang de ma part, s'il te plaît.", ajout: "À QUI : 你帮我 nǐ bāng wǒ, « rends-moi service », se place avant 把 bǎ et rend la demande polie." },
+    ] },
+  { id: "manuel-l13-pao-hui-jia-qu", lecon: "HSK 3 · L13",
+    blocs: [["她", "tā", "elle", "QUI"], ["现在", "xiànzài", "en ce moment", "QUAND"], ["跑回家去", "pǎo huí jiā qu", "rentre en courant chez elle", "ACTION"], ["拿", "ná", "prendre", "ACTION"], ["雨伞", "yǔsǎn", "un parapluie", "QUOI"], ["了", "le", "c'est en train", "FIN"]],
+    etapes: [
+      { hanzi: "她回家拿雨伞了。", pinyin: "tā huí jiā ná yǔsǎn le.", fr: "Elle est rentrée chercher un parapluie.", ajout: "Le noyau : 回家 huí jiā, puis le but 拿雨伞 ná yǔsǎn, deux verbes à la suite." },
+      { hanzi: "她跑回家去拿雨伞了。", pinyin: "tā pǎo huí jiā qu ná yǔsǎn le.", fr: "Elle a couru chez elle chercher un parapluie.", ajout: "跑 pǎo + 回 huí + 去 qu : le lieu 家 jiā se glisse ENTRE 回 huí et 去 qu." },
+      { hanzi: "她现在跑回家去拿雨伞了。", pinyin: "tā xiànzài pǎo huí jiā qu ná yǔsǎn le.", fr: "Elle est en train de courir chez elle chercher un parapluie.", ajout: "QUAND : 现在 xiànzài juste après QUI, pour situer l'action maintenant." },
+    ] },
+  { id: "manuel-l13-mai-huilai-de", lecon: "HSK 3 · L13",
+    blocs: [["都", "dōu", "tout", "DEGRÉ"], ["是", "shì", "c'est", "LIEN"], ["从", "cóng", "de", "OÙ"], ["那边的", "nàbiān de", "de là-bas", "OÙ"], ["商店", "shāngdiàn", "le magasin", "OÙ"], ["买回来", "mǎi huílai", "acheté et rapporté", "ACTION"], ["的", "de", "(insiste sur l'origine)", "FIN"]],
+    etapes: [
+      { hanzi: "都是买回来的。", pinyin: "dōu shì mǎi huílai de.", fr: "Tout a été acheté et rapporté.", ajout: "Le noyau : 是…的 shì… de met en avant la manière dont c'est arrivé : 买回来 mǎi huílai, « acheté et rapporté »." },
+      { hanzi: "都是从商店买回来的。", pinyin: "dōu shì cóng shāngdiàn mǎi huílai de.", fr: "Tout vient du magasin.", ajout: "OÙ : 从商店 cóng shāngdiàn, « depuis le magasin », se place entre 是 shì et le verbe." },
+      { hanzi: "都是从那边的商店买回来的。", pinyin: "dōu shì cóng nàbiān de shāngdiàn mǎi huílai de.", fr: "Tout vient du magasin là-bas.", ajout: "那边的 nàbiān de précise lequel : « celui de là-bas », devant le nom 商店 shāngdiàn." },
+    ] },
+  { id: "manuel-l13-yibian-he-kafei", lecon: "HSK 3 · L13",
+    blocs: [["他们", "tāmen", "ils", "QUI"], ["一边", "yìbiān", "en même temps", "COMMENT"], ["喝咖啡", "hē kāfēi", "boire du café", "ACTION"], ["一边", "yìbiān", "en même temps", "COMMENT"], ["说了些", "shuō le xiē", "ont parlé de", "ACTION"], ["过去的事", "guòqù de shì", "choses du passé", "QUOI"]],
+    etapes: [
+      { hanzi: "他们说了些过去的事。", pinyin: "tāmen shuō le xiē guòqù de shì.", fr: "Ils ont parlé de choses du passé.", ajout: "Le noyau : 说了些 shuō le xiē + 过去的事 guòqù de shì, « quelques choses du passé »." },
+      { hanzi: "他们喝了咖啡，说了些过去的事。", pinyin: "tāmen hē le kāfēi, shuō le xiē guòqù de shì.", fr: "Ils ont bu un café, puis ont parlé de choses du passé.", ajout: "Une première action 喝了咖啡 hē le kāfēi s'ajoute : ici les deux actions se suivent, l'une après l'autre." },
+      { hanzi: "他们一边喝咖啡一边说了些过去的事。", pinyin: "tāmen yìbiān hē kāfēi yìbiān shuō le xiē guòqù de shì.", fr: "Ils ont bu du café en parlant de choses du passé.", ajout: "一边 yìbiān devant CHAQUE verbe : les deux actions se font en même temps, et le 了 de 喝了 disparaît." },
+    ] },
+  { id: "manuel-l13-bu-mingbai-yisi", lecon: "HSK 3 · L13",
+    blocs: [["我", "wǒ", "je", "QUI"], ["还是", "háishi", "toujours", "DEGRÉ"], ["不", "bù", "ne pas", "NÉGATION"], ["明白", "míngbai", "comprendre", "ACTION"], ["你的意思", "nǐ de yìsi", "ce que tu veux dire", "QUOI"]],
+    etapes: [
+      { hanzi: "我不明白。", pinyin: "wǒ bù míngbai.", fr: "Je ne comprends pas.", ajout: "Le noyau : 不 bù devant le verbe 明白 míngbai." },
+      { hanzi: "我不明白你的意思。", pinyin: "wǒ bù míngbai nǐ de yìsi.", fr: "Je ne comprends pas ce que tu veux dire.", ajout: "QUOI : 你的意思 nǐ de yìsi, « ton sens », sert d'objet après le verbe : 意思 yìsi, ici, c'est ce que quelqu'un veut dire." },
+      { hanzi: "我还是不明白你的意思。", pinyin: "wǒ háishi bù míngbai nǐ de yìsi.", fr: "Je ne comprends toujours pas ce que tu veux dire.", ajout: "DEGRÉ : 还是 háishi se place avant la négation 不 bù : « toujours pas »." },
+    ] },
+  { id: "manuel-l14-xian-zuo-zuoye", lecon: "HSK 3 · L14",
+    blocs: [["我", "wǒ", "je", "QUI"], ["先", "xiān", "d'abord", "QUAND"], ["做作业", "zuò zuòyè", "faire mes devoirs", "ACTION"], ["然后", "ránhòu", "ensuite", "QUAND"], ["再", "zài", "puis", "QUAND"], ["吃饭", "chī fàn", "manger", "ACTION"]],
+    etapes: [
+      { hanzi: "我先做作业。", pinyin: "wǒ xiān zuò zuòyè.", fr: "Je fais d'abord mes devoirs.", ajout: "Le noyau : 先 xiān devant le verbe annonce la première action." },
+      { hanzi: "我先做作业，然后吃饭。", pinyin: "wǒ xiān zuò zuòyè, ránhòu chī fàn.", fr: "Je fais d'abord mes devoirs, ensuite je mange.", ajout: "La seconde action arrive dans une nouvelle partie de phrase, introduite par 然后 ránhòu, « ensuite »." },
+      { hanzi: "我先做作业，然后再吃饭。", pinyin: "wǒ xiān zuò zuòyè, ránhòu zài chī fàn.", fr: "Je fais d'abord mes devoirs, et seulement ensuite je mange.", ajout: "再 zài se glisse après 然后 ránhòu, juste devant le verbe : « puis, une fois cela terminé »." },
+    ] },
+  { id: "manuel-l14-ba-fan-zuo-hao", lecon: "HSK 3 · L14",
+    blocs: [["妈妈", "māma", "maman", "QUI"], ["还没", "hái méi", "pas encore", "NÉGATION"], ["把", "bǎ", "(objet devant le verbe)", "LIEN"], ["饭", "fàn", "le repas", "QUOI"], ["做好", "zuò hǎo", "préparer jusqu'au bout", "RÉSULTAT"], ["呢", "ne", "toujours en cours", "FIN"]],
+    etapes: [
+      { hanzi: "妈妈做饭。", pinyin: "māma zuò fàn.", fr: "Maman fait la cuisine.", ajout: "Le noyau : QUI + 做饭 zuò fàn, une action simple." },
+      { hanzi: "妈妈把饭做好了。", pinyin: "māma bǎ fàn zuò hǎo le.", fr: "Maman a fini de préparer le repas.", ajout: "把 bǎ amène l'objet 饭 fàn devant le verbe, et 好 hǎo après 做 zuò dit le résultat : c'est prêt." },
+      { hanzi: "妈妈还没把饭做好呢。", pinyin: "māma hái méi bǎ fàn zuò hǎo ne.", fr: "Maman n'a pas encore fini de préparer le repas.", ajout: "NÉGATION : 还没 hái méi se place AVANT 把 bǎ, et 呢 ne remplace 了 le : ce n'est pas encore fini." },
+    ] },
+  { id: "manuel-l14-ba-qianbi-na-chulai", lecon: "HSK 3 · L14",
+    blocs: [["请", "qǐng", "s'il vous plaît", "COMMENT"], ["同学们", "tóngxuémen", "les élèves", "QUI"], ["把", "bǎ", "(objet devant le verbe)", "LIEN"], ["铅笔", "qiānbǐ", "le crayon", "QUOI"], ["拿出来", "ná chūlai", "sortir", "RÉSULTAT"]],
+    etapes: [
+      { hanzi: "把铅笔拿出来。", pinyin: "bǎ qiānbǐ ná chūlai.", fr: "Sortez le crayon.", ajout: "Le noyau : 把 bǎ + 铅笔 qiānbǐ + 拿出来 ná chūlai, un verbe suivi de sa direction : 出来 chūlai dit « vers l'extérieur »." },
+      { hanzi: "请把铅笔拿出来。", pinyin: "qǐng bǎ qiānbǐ ná chūlai.", fr: "Sortez le crayon, s'il vous plaît.", ajout: "COMMENT : 请 qǐng devant 把 bǎ rend la consigne polie." },
+      { hanzi: "请同学们把铅笔拿出来。", pinyin: "qǐng tóngxuémen bǎ qiānbǐ ná chūlai.", fr: "Sortez vos crayons, s'il vous plaît.", ajout: "QUI : 同学们 tóngxuémen, « les élèves », se place entre 请 qǐng et 把 bǎ pour dire à qui on s'adresse." },
+    ] },
+  { id: "manuel-l14-qu-ba-dianshi-guan", lecon: "HSK 3 · L14",
+    blocs: [["你", "nǐ", "toi", "QUI"], ["先", "xiān", "d'abord", "QUAND"], ["等一下", "děng yíxià", "attends un instant", "ACTION"], ["我", "wǒ", "je", "QUI"], ["去", "qù", "aller", "ACTION"], ["把", "bǎ", "(objet devant le verbe)", "LIEN"], ["电视", "diànshì", "la télé", "QUOI"], ["关了", "guān le", "éteindre", "ACTION"]],
+    etapes: [
+      { hanzi: "我把电视关了。", pinyin: "wǒ bǎ diànshì guān le.", fr: "J'éteins la télé.", ajout: "Le noyau : 把 bǎ place l'objet 电视 diànshì devant le verbe 关了 guān le." },
+      { hanzi: "我去把电视关了。", pinyin: "wǒ qù bǎ diànshì guān le.", fr: "Je vais éteindre la télé.", ajout: "去 qù se place AVANT 把 bǎ : « aller faire » quelque chose, puis la construction en 把." },
+      { hanzi: "你先等一下，我去把电视关了。", pinyin: "nǐ xiān děng yíxià, wǒ qù bǎ diànshì guān le.", fr: "Attends un instant, je vais éteindre la télé.", ajout: "Une première demande s'ajoute : 你先等一下 nǐ xiān děng yíxià, avec 先 xiān, « d'abord », et 一下 yíxià pour adoucir." },
     ] },
 ];
 {

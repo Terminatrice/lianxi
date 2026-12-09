@@ -118,6 +118,20 @@ function leconChoixHTML(liste) {
         `<button class="chip" aria-pressed="${l === curLecon}" aria-label="${esc(leconNom(l))}" onclick="choisirLecon(${jsattr(l)})">${esc(leconNum(l).n)}</button>`).join("")}</div>
     </div>`;
 }
+/* Boutons des révisions par fournées : ils disent où on en est. */
+function boutonLecon(l, nouveau, titre, classe) {
+  const f = leconFournee(l, nouveau), n = f.pris.length;
+  const etat = f.aTravailler ? `${n} mots · encore ${f.aTravailler} à travailler${f.sus ? `, ${f.sus} déjà sus` : ""}`
+    : f.faits ? "tout est passé, on recommence" : `${n} mots, tous sus`;
+  return `<button class="${classe}" onclick="startLecon(${jsattr(l)}${nouveau ? ", true" : ""})">${titre} <span style="font-weight:400">(${etat})</span></button>`
+    + (f.faits && f.aTravailler ? `<button class="btn ghost" onclick="recommencer(${jsattr(f.cle)})">Repartir du début</button>` : "");
+}
+function boutonSupport(l) {
+  const f = supportFournee(l), n = f.pris.length;
+  const etat = n ? `${f.debut + 1} à ${f.debut + n} sur ${f.total}` : `${f.total}, tout est passé, on recommence`;
+  return `<button class="btn secondary" onclick="startPhrasesSupport(${jsattr(l)})">Phrases du support (${etat})</button>`
+    + (f.debut && n ? `<button class="btn ghost" onclick="recommencer(${jsattr(f.cle)})">Phrases du support : repartir du début</button>` : "");
+}
 function renderCours() {
   const liste = leconsListe(), z = $("cours-body");
   if (!liste.length) { z.innerHTML = `<div class="panel"><p class="hint">Aucune leçon pour l'instant. Les leçons apparaissent ici dès que leurs mots sont dans l'app.</p></div>`; return; }
@@ -150,7 +164,7 @@ function renderCours() {
     (s.formulations.length || mots.some(c => c.phrase)) && exo("trad", "Traduire des phrases"),
     esc_.length && exo("escalier", "Construire des phrases longues"),
     gram.length && exo("gram", "Pratiquer la grammaire"),
-    phrasesSupport(l).length && `<button class="btn secondary" onclick="startPhrasesSupport(${jsattr(l)})">Phrases du support (${phrasesSupport(l).length})</button>`,
+    phrasesSupport(l).length && boutonSupport(l),
   ].filter(Boolean).join("");
   const formu = s.formulations.map(f => `<div class="cours-formu"><div class="ruby">${rubyHTML(f.hanzi)}</div>
         <div class="q-phrase-fr">${esc(f.fr)}</div>
@@ -162,9 +176,9 @@ function renderCours() {
       ${titre ? `<h2 class="cours-titre hanzi" style="text-transform:none;letter-spacing:0;color:var(--ink)">${esc(titre[0])}</h2>
       <p style="margin:-.3rem 0 .8rem;font-size:1.05rem">${esc(titre[1])}</p>` : ""}
       <p class="hint" style="margin:0">${mots.length} mots · ${sus} sus · ${mots.length - sus} à travailler</p>
-      <button class="btn" onclick="startLecon(${jsattr(l)})">Réviser toute la ${esc(nom.toLowerCase())}</button>
-      <p class="hint" style="margin-top:0">${dictons.length ? "Le vocabulaire, les mots vus en cours et l'expression du support." : "Le vocabulaire et les mots vus en cours."}</p>
-      ${nouveaux_.length ? `<button class="btn secondary" onclick="startLecon(${jsattr(l)}, true)">Nouveau vocabulaire seulement (${nouveaux_.length} mots)</button>` : ""}
+      ${boutonLecon(l, false, `Réviser la ${esc(nom.toLowerCase())}`, "btn")}
+      <p class="hint" style="margin-top:0">${dictons.length ? "Le vocabulaire, les mots vus en cours et l'expression du support" : "Le vocabulaire et les mots vus en cours"}, par fournées de ${FOURNEE_MOTS} mots. Les mots déjà sus attendent la fin, et si tu t'arrêtes, tu reprends là où tu en étais.</p>
+      ${nouveaux_.length ? boutonLecon(l, true, "Nouveau vocabulaire seulement", "btn secondary") : ""}
     </div>
     ${dictons.length ? `<div class="panel"><h2>${dictons.length > 1 ? "Expressions du support" : "Expression du support"}</h2>
       ${dictons.map(c => `<div class="cours-formu"><div class="ruby">${rubyHTML(c.hanzi)}</div>
@@ -295,19 +309,76 @@ function vocabNouveau(l) {
   const parHanzi = new Map(state.cards.map(c => [c.hanzi, c]));
   return manuel.map(h => parHanzi.get(h)).filter(Boolean);
 }
-/* Toutes les phrases du support, dans l'ordre où elles se lisent. */
+/* ---------- Fournées avec reprise (demande de Daphnée, 2026-12-09) ----------
+   « Quand je révise une leçon, ça me force à repartir de zéro. Là, j'ai un
+   cours avec 59 phrases, je n'irai jamais au bout », puis « je vais devoir
+   réviser trois leçons, il faut trouver un juste milieu ». Réviser une leçon
+   enchaînait tous ses mots (jusqu'à 45) et toutes les phrases du support
+   (jusqu'à 52) d'un bloc, et quitter en route faisait tout recommencer.
+   Désormais chaque révision de leçon se fait par fournées : 12 mots, ou
+   10 phrases du support dans l'ordre. Chaque élément terminé (réponse donnée
+   ou « Passer ») est noté dans state.fournees[cle] dès qu'on le quitte
+   (avancerMix), donc une session interrompue reprend là où elle s'était
+   arrêtée, et l'écran de fin propose la fournée suivante.
+   Juste milieu sur les mots : les mots déjà sus (les deux pistes) sont laissés
+   de côté tant qu'il reste des mots à travailler dans la leçon ; ils ne
+   reviennent que si tout est su. Le cycle repart de zéro quand il est épuisé. */
+const FOURNEE_MOTS = 12, FOURNEE_PHRASES = 10;
+function fourneeFaits(cle) { return (state.fournees || {})[cle] || []; }
+function noterFournee(f) {
+  if (!state.fournees) state.fournees = {};
+  const a = state.fournees[f.cle] || (state.fournees[f.cle] = []);
+  if (a.indexOf(f.id) < 0) { a.push(f.id); save(); }
+}
+function fourneeRemise(cle) {
+  if (state.fournees) delete state.fournees[cle];
+  save();
+}
+function leconListe(l, nouveau) {
+  return nouveau ? vocabNouveau(l) : [...new Set(leconCartes(l).concat(dictonsLecon(l)))];
+}
+function leconFournee(l, nouveau) {
+  const cle = (nouveau ? "nouveau:" : "lecon:") + l;
+  const cartes = leconListe(l, nouveau), faits = new Set(fourneeFaits(cle));
+  const restants = cartes.filter(c => !faits.has(c.hanzi));
+  const aTravailler = restants.filter(c => coursEtat(c) !== "su");
+  const toutSu = cartes.every(c => coursEtat(c) === "su");
+  const pool = aTravailler.length ? aTravailler : toutSu ? restants : [];
+  return { cle, total: cartes.length, faits: faits.size, aTravailler: aTravailler.length,
+    sus: cartes.filter(c => coursEtat(c) === "su").length, pris: coursChoisir(pool, FOURNEE_MOTS) };
+}
+function supportFournee(l) {
+  const cle = "support:" + l, ph = phrasesSupport(l), faits = new Set(fourneeFaits(cle));
+  const restants = ph.filter(p => !faits.has(normHanzi(p.hanzi)));
+  return { cle, total: ph.length, debut: ph.length - restants.length, pris: restants.slice(0, FOURNEE_PHRASES) };
+}
+/* Ce qui reste après une fournée, pour l'écran de fin. */
+function fourneeSuite(cle) {
+  const i = cle.indexOf(":"), type = cle.slice(0, i), l = cle.slice(i + 1);
+  if (type === "support") {
+    const f = supportFournee(l);
+    return f.pris.length ? { texte: `Phrases suivantes (${f.debut + 1} à ${f.debut + f.pris.length} sur ${f.total})`, appel: `startPhrasesSupport(${jsattr(l)})` } : null;
+  }
+  const f = leconFournee(l, type === "nouveau");
+  return f.aTravailler ? { texte: `Fournée suivante (${Math.min(FOURNEE_MOTS, f.aTravailler)} mots, encore ${f.aTravailler} à travailler)`,
+    appel: `startLecon(${jsattr(l)}${type === "nouveau" ? ", true" : ""})` } : null;
+}
+function recommencer(cle) { fourneeRemise(cle); renderCours(); }
+/* Les phrases du support, dans l'ordre où elles se lisent, par fournées. */
 function startPhrasesSupport(l) {
-  const ph = phrasesSupport(l);
-  if (!ph.length) return;
-  startMix(ph.map(p => ({ kind: "srs", libre: true, v: { track: "zi", mode: "support",
-    card: { hanzi: p.hanzi, pinyin: p.pinyin, fr: p.fr, groupe: p.groupe, qui: p.qui, phrase: "", mots: [], son: {}, zi: {} } } })), true, true);
+  let f = supportFournee(l);
+  if (!f.pris.length && f.total) { fourneeRemise(f.cle); f = supportFournee(l); }
+  if (!f.pris.length) return;
+  startMix(f.pris.map(p => ({ kind: "srs", libre: true, fournee: { cle: f.cle, id: normHanzi(p.hanzi) },
+    v: { track: "zi", mode: "support",
+      card: { hanzi: p.hanzi, pinyin: p.pinyin, fr: p.fr, groupe: p.groupe, qui: p.qui, phrase: "", mots: [], son: {}, zi: {} } } })), true, true);
 }
 function phrasesSupportHTML(l) {
   const groupes = PHRASES_SUPPORTS[l] || [];
   if (!groupes.length) return "";
   const n = phrasesSupport(l).length;
   return `<div class="panel"><h2>Phrases du support (${n})</h2>
-      <p class="hint" style="margin-top:0">Les dialogues et les exemples de grammaire, dans l'ordre du support. Pour t'y entraîner : « Phrases du support » dans Autres exercices.</p>
+      <p class="hint" style="margin-top:0">Les dialogues et les exemples de grammaire, dans l'ordre du support. Pour t'y entraîner, dix phrases à la fois : « Phrases du support » dans Autres exercices.</p>
       ${groupes.map(([titre, lignes]) => `<details class="gram-plus"><summary><strong>${esc(titre)}</strong> (${lignes.length})</summary>
         ${lignes.map(([qui, hz, py, fr]) => `<div class="cours-formu">
           ${qui ? `<div class="hint" style="margin:0">${esc(qui)}</div>` : ""}
@@ -319,16 +390,19 @@ function phrasesSupportHTML(l) {
     </div>`;
 }
 function startLecon(l, seulementNouveau) {
-  const cartes = seulementNouveau ? vocabNouveau(l)
-    : [...new Set(leconCartes(l).concat(dictonsLecon(l)))];
-  if (!cartes.length) return;
+  let f = leconFournee(l, seulementNouveau);
+  /* Cycle épuisé : on repart du début de la leçon. */
+  if (!f.pris.length && f.faits) { fourneeRemise(f.cle); f = leconFournee(l, seulementNouveau); }
+  if (!f.pris.length) return;
   const items = [];
-  shuffle(cartes).forEach(c => {
+  shuffle(f.pris).forEach(c => {
     const jamaisVu = !c.son.reviews && !c.zi.reviews && !c.vu && !c.son.connu && !c.zi.connu;
     if (jamaisVu) items.push({ card: c, track: "son", mode: "decouverte" });
     items.push({ card: c, track: jamaisVu || !estConnu(c.son) ? "son" : "zi" });
   });
-  startMix(placerDecouvertes(spread(items).map(it => ({ kind: "srs", v: it }))), true);
+  /* Seul le test d'un mot le compte comme fait, jamais sa carte de découverte. */
+  startMix(placerDecouvertes(spread(items).map(it => it.mode === "decouverte" ? { kind: "srs", v: it }
+    : { kind: "srs", v: it, fournee: { cle: f.cle, id: it.card.hanzi } })), true);
 }
 
 /* ---------- Reconnaître les caractères récents ----------

@@ -159,7 +159,12 @@ function lancerMix() {
     sessMode = "tones"; toneQueue = [e.v]; toneIndex = 0; nextTone();
   }
 }
-function avancerMix() { mixPos++; lancerMix(); }
+function avancerMix() {
+  /* Révision par fournées : l'élément quitté est noté fait (voir 16-onglet-cours). */
+  const e = mix[mixPos];
+  if (e && e.fournee) noterFournee(e.fournee);
+  mixPos++; lancerMix();
+}
 /* Ce que chaque format vient de noter est reversé au bilan d'ensemble. */
 function noterMix(ok, libelle) {
   if (!mixOn || !mixBilan) return;
@@ -223,6 +228,7 @@ function endMix() {
   $("prog-bar").style.width = "100%";
   $("prog-txt").textContent = "";
   const b = mixBilan || nouveauBilan();
+  const fc = (mix.find(e => e.fournee) || {}).fournee, suite = fc ? fourneeSuite(fc.cle) : null;
   const liste = b.rates.length
     ? `<hr class="divider"><div class="end-list"><strong>À reprendre :</strong>
        <ul class="words">${b.rates.map(x => `<li><span class="w-mid"><span class="w-fr">${esc(x)}</span></span></li>`).join("")}</ul></div>`
@@ -235,7 +241,8 @@ function endMix() {
       ${b.items.length ? `<button class="btn secondary" onclick="rejouerMix()">Repasser ces ${b.items.length} point(s) sans compter</button>
        <button class="btn ghost" onclick="copierBilanMix(${jsattr(b.rates)})">Copier le bilan</button>
        <div class="msg" id="sess-msg"></div>` : ""}
-      <button class="btn" onclick="quitSession()">Terminer</button>
+      ${suite ? `<button class="btn" onclick="${suite.appel}">${esc(suite.texte)}</button>` : ""}
+      <button class="btn${suite ? " secondary" : ""}" onclick="quitSession()">Terminer</button>
     </div>`;
 }
 /* Le plan par étapes (erreurs, puis tons, puis mots, puis grammaire) a été

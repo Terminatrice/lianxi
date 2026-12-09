@@ -132,11 +132,11 @@ test("écran Cours : une page par leçon, sans date, phrases d'une séance « L9
   assert.ok(r.l9.includes("吃得越多，胖得越快。") && !r.l9.includes("数学比历史难多了。"));
 });
 
-test("Cours : chaque leçon du HSK 3 a ses phrases en escalier, plages « L4–L6 » comprises (2026-11-14)", async () => {
+test("Cours : chaque leçon du HSK 3 a ses phrases en escalier, plages « L4–L6 » comprises (2026-11-14, leçons 11 à 14 le 2026-12-09)", async () => {
   const r = await ev(() => {
     const vides = [], hsk3 = EMBED_ESCALIERS.filter(e => /^HSK 3/.test(e.lecon || ""));
-    for (let n = 1; n <= 10; n++) if (!escaliersLecon("HSK 3 · L" + n).length) vides.push(n);
-    const ranges = new Set(); for (let n = 1; n <= 10; n++) escaliersLecon("HSK 3 · L" + n).forEach(e => ranges.add(e.id));
+    for (let n = 1; n <= 14; n++) if (!escaliersLecon("HSK 3 · L" + n).length) vides.push(n);
+    const ranges = new Set(); for (let n = 1; n <= 14; n++) escaliersLecon("HSK 3 · L" + n).forEach(e => ranges.add(e.id));
     const blocs = ESCALIERS_MANUEL.filter(e => e.blocs.map(b => b[0]).join("") !== normHanzi(e.etapes[e.etapes.length - 1].hanzi)).map(e => e.id);
     return { vides, perdus: hsk3.filter(e => !ranges.has(e.id)).map(e => e.id), blocs };
   });
@@ -148,8 +148,14 @@ test("Cours : chaque leçon du HSK 3 a ses phrases en escalier, plages « L4–L
 test("Cours : nouveau vocabulaire seul, et expressions du support dans la leçon et la révision générale (2026-11-14)", async () => {
   const r = await ev(() => {
     const l = "HSK 3 · L10";
-    startLecon(l, true); const nv = new Set(mix.map(x => x.v.card.hanzi));
-    startLecon(l); const tout = new Set(mix.map(x => x.v.card.hanzi));
+    /* Depuis le 2026-12-09, la leçon se révise par fournées : on les enchaîne. */
+    const cycle = nouveau => { const vus = new Set();
+      for (let k = 0; k < 6; k++) { startLecon(l, nouveau); mix.forEach(x => { if (x.fournee) { vus.add(x.v.card.hanzi); noterFournee(x.fournee); } }); }
+      return vus; };
+    /* Les mots déjà sus sont laissés de côté tant qu'il reste à travailler. */
+    const sus = state.cards.filter(c => coursEtat(c) === "su").map(c => c.hanzi);
+    const nv = cycle(true); sus.forEach(h => { if (LECONS_MANUEL[l].includes(h)) nv.add(h); });
+    const tout = cycle(false); sus.forEach(h => tout.add(h));
     return { nv: [...nv].sort(), manuel: LECONS_MANUEL[l].slice().sort(), dicton: tout.has("不可同日而语"),
       manquants: Object.values(LECONS_DICTONS).flat().filter(h => !state.cards.some(c => c.hanzi === h)),
       volet: voletDe(state.cards.find(c => c.hanzi === "不可同日而语")) };
@@ -169,9 +175,54 @@ test("Cours : revoir toutes les phrases d'un support, avec pinyin et traduction,
       complet: phrasesSupport(l).every(p => p.pinyin && p.fr), cartes: state.cards.length === avant };
   });
   assert.ok(r.n > 30);
-  assert.equal(r.file, r.n);
+  assert.equal(r.file, 10); // par fournées de 10 depuis le 2026-12-09
   assert.equal(r.mode, "support");
   assert.ok(r.libre && r.complet && r.cartes);
+});
+
+/* 2026-12-09 : « quand je révise une leçon, ça me force à repartir de zéro ;
+   j'ai un cours avec 59 phrases, je n'irai jamais au bout ». Les révisions de
+   leçon se font par fournées, et une session quittée en route reprend là où
+   elle s'était arrêtée. */
+test("Cours : phrases du support par fournées de 10, reprise après une session quittée en route (2026-12-09)", async () => {
+  const r = await ev(() => {
+    const l = "HSK 3 · L13", ph = phrasesSupport(l).map(p => p.hanzi);
+    delete (state.fournees || {})["support:" + l];
+    startPhrasesSupport(l);
+    const f1 = mix.map(e => e.v.card.hanzi);
+    /* Trois phrases passées, puis on quitte. */
+    skipCard(); skipCard(); skipCard(); quitSession();
+    startPhrasesSupport(l);
+    const f2 = mix.map(e => e.v.card.hanzi);
+    quitSession();
+    return { n: ph.length, f1, f2, attendu1: ph.slice(0, 10), attendu2: ph.slice(3, 13) };
+  });
+  assert.ok(r.n > 40);
+  assert.deepEqual(r.f1, r.attendu1);
+  assert.deepEqual(r.f2, r.attendu2);
+});
+
+test("Cours : réviser une leçon = 12 mots à travailler, les mots sus laissés de côté, reprise (2026-12-09)", async () => {
+  const r = await ev(() => {
+    const l = "HSK 3 · L13", cartes = leconListe(l, false);
+    delete (state.fournees || {})["lecon:" + l];
+    cartes.forEach(c => { c.vu = todayKey(); }); // pas de carte de découverte en tête
+    /* Deux mots rendus sus sur les deux pistes. */
+    const sus = cartes.slice(0, 2);
+    sus.forEach(c => TRACKS.forEach(t => { c[t].reviews = 3; c[t].errors = 0; }));
+    startLecon(l);
+    const f1 = mix.filter(e => e.fournee).map(e => e.v.card.hanzi);
+    /* Un mot passé, on quitte : il ne revient pas à la reprise. */
+    const passe = mix[mixPos].v.card.hanzi; skipCard(); quitSession();
+    startLecon(l);
+    const f2 = mix.filter(e => e.fournee).map(e => e.v.card.hanzi);
+    quitSession();
+    return { total: cartes.length, f1, f2, passe, sus: sus.map(c => c.hanzi) };
+  });
+  assert.ok(r.total > 12);
+  assert.equal(r.f1.length, 12);
+  assert.ok(r.sus.every(h => !r.f1.includes(h) && !r.f2.includes(h)));
+  assert.ok(!r.f2.includes(r.passe));
 });
 
 /* 2026-11-26 : « ce n'est pas possible qu'une fiche revienne jusqu'à 10 fois
