@@ -7,7 +7,9 @@
    Les supports ne donnent que l'anglais : traduction française et pinyin
    (tons de 一 et 不 notés selon la prononciation) rédigés pour l'app.
    Format : [titre du groupe, [[qui parle ou "", hanzi, pinyin, français]…]].
-   Dans les sources pour survivre à l'ingestion automatique. */
+   Dans les sources pour survivre à l'ingestion automatique.
+   DONNÉES SEULEMENT (2026-12-17) : le build refuse tout code dans ce fichier, la
+   fonction qui le lit est dans 02-lecons-outils.js. */
 const PHRASES_SUPPORTS = {
   "HSK 3 · L1": [
     ["Grammaire · 跟 et 打算", [
@@ -925,13 +927,3 @@ const PHRASES_SUPPORTS = {
     ]],
   ],
 };
-/* Les phrases d'une leçon, dans l'ordre du support, sans doublon. */
-function phrasesSupport(l) {
-  const vues = new Set(), out = [];
-  (PHRASES_SUPPORTS[l] || []).forEach(([groupe, lignes]) => lignes.forEach(([qui, hanzi, pinyin, fr]) => {
-    const k = normHanzi(hanzi);
-    if (vues.has(k)) return;
-    vues.add(k); out.push({ groupe, qui, hanzi, pinyin, fr });
-  }));
-  return out;
-}

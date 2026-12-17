@@ -15,6 +15,10 @@
    - un mot sans leçon (thème « à venir » ou vide) est rangé dans la première
      leçon du manuel qui l'introduit (themeManuel, appelé par mergeEmbed). Un
      mot déjà rangé dans une leçon, ou dans Expressions, garde son thème. */
+/* DONNÉES SEULEMENT (2026-12-17) : l'import du matin écrit ce fichier après avoir lu
+   des documents de tiers. Le build refuse tout ce qui n'est pas un commentaire ou
+   « const NOM = (du JSON); ». Le code qui exploite ces listes est dans
+   02-lecons-outils.js, que l'import ne peut pas modifier. */
 const LECONS_MANUEL = {
   "HSK 3 · L1": ["周末", "打算", "啊", "跟", "一直", "游戏", "作业", "着急", "复习", "南方", "北方", "面包", "带", "地图", "搬"],
   "HSK 3 · L2": ["腿", "疼", "脚", "树", "容易", "难", "太太", "秘书", "经理", "办公室", "辆", "楼", "拿", "把", "伞", "胖", "其实", "瘦"],
@@ -33,13 +37,6 @@ const LECONS_MANUEL = {
   "HSK 3 · L16": ["城市", "如果", "认为", "皮鞋", "帽子", "长", "可爱", "米", "公斤", "鼻子", "头发", "检查", "刷牙", "关系", "别人", "词语"],
   "HSK 3 · L17": ["请假", "一共", "邻居", "后来", "爱好", "办法", "饱", "为了", "决定", "选择", "冬天", "必须", "根据", "情况", "口", "渴"],
 };
-/* Première leçon du manuel qui introduit chaque mot. */
-const LECON_DU_MOT = {};
-Object.keys(LECONS_MANUEL).forEach(l => LECONS_MANUEL[l].forEach(h => { if (!LECON_DU_MOT[h]) LECON_DU_MOT[h] = l; }));
-function themeManuel(hanzi, theme) {
-  const sansLecon = !theme || /à venir$/.test(theme);
-  return sansLecon && LECON_DU_MOT[hanzi] ? LECON_DU_MOT[hanzi] : theme;
-}
 /* Titres des leçons du HSK 3, tels qu'ils figurent en tête des supports
    (leçons 3 et 7 : titres du manuel, faute de support sur le Drive). */
 const LECONS_TITRES = {
@@ -91,36 +88,3 @@ const LECONS_DICTONS = {
   "HSK 3 · L15": ["一是一，二是二"],
   "HSK 3 · L17": ["早睡早起身体好"],
 };
-const DICTONS_MANUEL = [
-  { hanzi: "大考大玩，小考小玩", pinyin: "dà kǎo dà wán, xiǎo kǎo xiǎo wán", fr: "gros examen, grosse détente ; petit examen, petite détente",
-    usage: "Boutade d'élève du support de la leçon 1 : plus l'examen est important, plus on s'amuse. Se dit en riant.",
-    phrase: "大考大玩，小考小玩。", phraseFr: "Gros examen, grosse détente ; petit examen, petite détente.",
-    mots: [["大考", "dà kǎo", "gros examen"], ["大玩", "dà wán", "s'amuser beaucoup"], ["小考", "xiǎo kǎo", "petit examen"], ["小玩", "xiǎo wán", "s'amuser un peu"]], theme: "Expressions" },
-  { hanzi: "上山容易下山难", pinyin: "shàng shān róngyì xià shān nán", fr: "monter, c'est facile ; descendre, c'est dur",
-    usage: "Phrase de Xiaogang dans le dialogue de la leçon 2, quand les jambes font mal à la descente.",
-    phrase: "上山容易下山难，你不知道？", phraseFr: "Monter c'est facile, descendre c'est dur, tu ne savais pas ?",
-    mots: [["上山", "shàng shān", "monter la montagne"], ["容易", "róngyì", "facile"], ["下山", "xià shān", "descendre"], ["难", "nán", "difficile"], ["你", "nǐ", "tu"], ["不", "bù", "ne pas"], ["知道", "zhīdào", "savoir"]], theme: "Expressions" },
-  { hanzi: "药到病除", pinyin: "yào dào bìng chú", fr: "le remède arrive, la maladie s'en va (guérison immédiate)",
-    usage: "Expression figée en quatre caractères, du support de la leçon 5 : pour un remède ou une solution qui marche tout de suite.",
-    phrase: "这个药真好，药到病除。", phraseFr: "Ce médicament est vraiment bien, guérison immédiate.",
-    mots: [["这个", "zhège", "ce"], ["药", "yào", "médicament"], ["真", "zhēn", "vraiment"], ["好", "hǎo", "bien"], ["药到病除", "yào dào bìng chú", "guérison immédiate"]], theme: "Expressions" },
-  { hanzi: "站得高，看得远", pinyin: "zhàn de gāo, kàn de yuǎn", fr: "qui se tient haut voit loin (avoir une vision large)",
-    usage: "Dicton du support de la leçon 8 : prendre de la hauteur pour penser à l'avenir, pas seulement au présent.",
-    phrase: "站得高，看得远。", phraseFr: "Qui se tient haut voit loin.",
-    mots: [["站", "zhàn", "se tenir debout"], ["得", "de", "particule de degré"], ["高", "gāo", "haut"], ["看", "kàn", "voir"], ["得", "de", "particule de degré"], ["远", "yuǎn", "loin"]], theme: "Expressions" },
-  { hanzi: "三人行，必有我师", pinyin: "sān rén xíng, bì yǒu wǒ shī", fr: "parmi trois personnes qui marchent ensemble, il y a forcément un maître pour moi",
-    usage: "Citation de Confucius, du support de la leçon 9 : on peut apprendre de tout le monde. Se dit avec modestie.",
-    phrase: "三人行，必有我师。", phraseFr: "Parmi trois personnes qui marchent ensemble, il y a forcément un maître pour moi.",
-    mots: [["三", "sān", "trois"], ["人", "rén", "personnes"], ["行", "xíng", "marcher"], ["必", "bì", "forcément"], ["有", "yǒu", "il y a"], ["我", "wǒ", "mon"], ["师", "shī", "maître"]], theme: "Expressions" },
-  { hanzi: "不可同日而语", pinyin: "bù kě tóng rì ér yǔ", fr: "sans commune mesure, on ne peut pas comparer",
-    usage: "Expression figée du support de la leçon 10 : deux choses trop différentes pour être comparées (« aujourd'hui, c'est bien mieux qu'avant »).",
-    phrase: "现在的生活和过去不可同日而语。", phraseFr: "La vie d'aujourd'hui n'a rien à voir avec celle d'avant.",
-    mots: [["现在", "xiànzài", "maintenant"], ["的", "de", "de"], ["生活", "shēnghuó", "la vie"], ["和", "hé", "et"], ["过去", "guòqù", "le passé"], ["不可同日而语", "bù kě tóng rì ér yǔ", "sans commune mesure"]], theme: "Expressions" },
-];
-{
-  const ids = new Set(EMBED_VOCAB.map(w => w.hanzi));
-  DICTONS_MANUEL.forEach(w => { if (!ids.has(w.hanzi)) EMBED_VOCAB.push(w); });
-}
-function dictonsLecon(l) {
-  return (LECONS_DICTONS[l] || []).map(h => state.cards.find(c => c.hanzi === h)).filter(Boolean);
-}

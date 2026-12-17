@@ -107,7 +107,7 @@ function compFicheHTML(c) {
     <button class="gram-head" onclick="toggleFiche(${jsattr("c-" + c.id)})" aria-expanded="false">
       <span class="t hanzi" style="font-size:1.8rem">${esc(c.forme)}</span>
       <span class="t">${esc(c.sens)}</span><span class="gram-score ${e.cls}">${e.mot}</span>
-      <span class="r">${c.role === "phon" ? "brique sonore" : "brique de sens"}${c.origine ? ` · forme liée de ${c.origine}` : ""}${chars.length ? ` · ${chars.length} de tes caractères` : ""}</span>
+      <span class="r">${c.role === "phon" ? "brique sonore" : "brique de sens"}${c.origine ? ` · forme liée de ${esc(c.origine)}` : ""}${chars.length ? ` · ${chars.length} de tes caractères` : ""}</span>
     </button>
     <div class="gram-body hidden" id="fiche-c-${esc(c.id)}">
       <p style="margin:.3rem 0">${glose(c.mnemo)}</p>

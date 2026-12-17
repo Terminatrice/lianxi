@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- L'app garde un jeton GitHub sur le téléphone : la page ne parle qu'à son propre site
+     et à la sauvegarde GitHub (js/04-sauvegarde.js). Toute autre adresse est refusée par le
+     navigateur. Une nouvelle source (police, image, service) s'ajoute ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liànxí · Pratique du chinois</title>
 <link rel="manifest" href="manifest.json">
@@ -1295,6 +1299,10 @@ const ESCALIERS_MANUEL = [
    - un mot sans leçon (thème « à venir » ou vide) est rangé dans la première
      leçon du manuel qui l'introduit (themeManuel, appelé par mergeEmbed). Un
      mot déjà rangé dans une leçon, ou dans Expressions, garde son thème. */
+/* DONNÉES SEULEMENT (2026-12-17) : l'import du matin écrit ce fichier après avoir lu
+   des documents de tiers. Le build refuse tout ce qui n'est pas un commentaire ou
+   « const NOM = (du JSON); ». Le code qui exploite ces listes est dans
+   02-lecons-outils.js, que l'import ne peut pas modifier. */
 const LECONS_MANUEL = {
   "HSK 3 · L1": ["周末", "打算", "啊", "跟", "一直", "游戏", "作业", "着急", "复习", "南方", "北方", "面包", "带", "地图", "搬"],
   "HSK 3 · L2": ["腿", "疼", "脚", "树", "容易", "难", "太太", "秘书", "经理", "办公室", "辆", "楼", "拿", "把", "伞", "胖", "其实", "瘦"],
@@ -1313,13 +1321,6 @@ const LECONS_MANUEL = {
   "HSK 3 · L16": ["城市", "如果", "认为", "皮鞋", "帽子", "长", "可爱", "米", "公斤", "鼻子", "头发", "检查", "刷牙", "关系", "别人", "词语"],
   "HSK 3 · L17": ["请假", "一共", "邻居", "后来", "爱好", "办法", "饱", "为了", "决定", "选择", "冬天", "必须", "根据", "情况", "口", "渴"],
 };
-/* Première leçon du manuel qui introduit chaque mot. */
-const LECON_DU_MOT = {};
-Object.keys(LECONS_MANUEL).forEach(l => LECONS_MANUEL[l].forEach(h => { if (!LECON_DU_MOT[h]) LECON_DU_MOT[h] = l; }));
-function themeManuel(hanzi, theme) {
-  const sansLecon = !theme || /à venir$/.test(theme);
-  return sansLecon && LECON_DU_MOT[hanzi] ? LECON_DU_MOT[hanzi] : theme;
-}
 /* Titres des leçons du HSK 3, tels qu'ils figurent en tête des supports
    (leçons 3 et 7 : titres du manuel, faute de support sur le Drive). */
 const LECONS_TITRES = {
@@ -1371,6 +1372,17 @@ const LECONS_DICTONS = {
   "HSK 3 · L15": ["一是一，二是二"],
   "HSK 3 · L17": ["早睡早起身体好"],
 };
+/* ---------- Leçons du manuel : le code ----------
+   Les listes sont dans 02-lecons-manuel.js (données écrites par l'import). Les six
+   fiches de dictons ci-dessous, écrites à la main avant le 2026-12-03, restent ici :
+   les nouvelles vont dans vocab.json. */
+/* Première leçon du manuel qui introduit chaque mot. */
+const LECON_DU_MOT = {};
+Object.keys(LECONS_MANUEL).forEach(l => LECONS_MANUEL[l].forEach(h => { if (!LECON_DU_MOT[h]) LECON_DU_MOT[h] = l; }));
+function themeManuel(hanzi, theme) {
+  const sansLecon = !theme || /à venir$/.test(theme);
+  return sansLecon && LECON_DU_MOT[hanzi] ? LECON_DU_MOT[hanzi] : theme;
+}
 const DICTONS_MANUEL = [
   { hanzi: "大考大玩，小考小玩", pinyin: "dà kǎo dà wán, xiǎo kǎo xiǎo wán", fr: "gros examen, grosse détente ; petit examen, petite détente",
     usage: "Boutade d'élève du support de la leçon 1 : plus l'examen est important, plus on s'amuse. Se dit en riant.",
@@ -1404,6 +1416,17 @@ const DICTONS_MANUEL = [
 function dictonsLecon(l) {
   return (LECONS_DICTONS[l] || []).map(h => state.cards.find(c => c.hanzi === h)).filter(Boolean);
 }
+
+/* Les phrases d'une leçon, dans l'ordre du support, sans doublon. */
+function phrasesSupport(l) {
+  const vues = new Set(), out = [];
+  (PHRASES_SUPPORTS[l] || []).forEach(([groupe, lignes]) => lignes.forEach(([qui, hanzi, pinyin, fr]) => {
+    const k = normHanzi(hanzi);
+    if (vues.has(k)) return;
+    vues.add(k); out.push({ groupe, qui, hanzi, pinyin, fr });
+  }));
+  return out;
+}
 /* ---------- Toutes les phrases des supports du Drive ----------
    Demande de Daphnée (2026-11-18) : « revoir toutes les phrases d'un support
    de cours, avec le pinyin et la traduction ». Relevé des supports
@@ -1413,7 +1436,9 @@ function dictonsLecon(l) {
    Les supports ne donnent que l'anglais : traduction française et pinyin
    (tons de 一 et 不 notés selon la prononciation) rédigés pour l'app.
    Format : [titre du groupe, [[qui parle ou "", hanzi, pinyin, français]…]].
-   Dans les sources pour survivre à l'ingestion automatique. */
+   Dans les sources pour survivre à l'ingestion automatique.
+   DONNÉES SEULEMENT (2026-12-17) : le build refuse tout code dans ce fichier, la
+   fonction qui le lit est dans 02-lecons-outils.js. */
 const PHRASES_SUPPORTS = {
   "HSK 3 · L1": [
     ["Grammaire · 跟 et 打算", [
@@ -2331,16 +2356,6 @@ const PHRASES_SUPPORTS = {
     ]],
   ],
 };
-/* Les phrases d'une leçon, dans l'ordre du support, sans doublon. */
-function phrasesSupport(l) {
-  const vues = new Set(), out = [];
-  (PHRASES_SUPPORTS[l] || []).forEach(([groupe, lignes]) => lignes.forEach(([qui, hanzi, pinyin, fr]) => {
-    const k = normHanzi(hanzi);
-    if (vues.has(k)) return;
-    vues.add(k); out.push({ groupe, qui, hanzi, pinyin, fr });
-  }));
-  return out;
-}
 
 /* ---------- État ---------- */
 let PY = null; // index hanzi -> pinyin, (re)construit à la demande (voir pyIndex)
@@ -5179,7 +5194,7 @@ function compFicheHTML(c) {
     <button class="gram-head" onclick="toggleFiche(${jsattr("c-" + c.id)})" aria-expanded="false">
       <span class="t hanzi" style="font-size:1.8rem">${esc(c.forme)}</span>
       <span class="t">${esc(c.sens)}</span><span class="gram-score ${e.cls}">${e.mot}</span>
-      <span class="r">${c.role === "phon" ? "brique sonore" : "brique de sens"}${c.origine ? ` · forme liée de ${c.origine}` : ""}${chars.length ? ` · ${chars.length} de tes caractères` : ""}</span>
+      <span class="r">${c.role === "phon" ? "brique sonore" : "brique de sens"}${c.origine ? ` · forme liée de ${esc(c.origine)}` : ""}${chars.length ? ` · ${chars.length} de tes caractères` : ""}</span>
     </button>
     <div class="gram-body hidden" id="fiche-c-${esc(c.id)}">
       <p style="margin:.3rem 0">${glose(c.mnemo)}</p>

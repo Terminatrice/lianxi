@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- L'app garde un jeton GitHub sur le téléphone : la page ne parle qu'à son propre site
+     et à la sauvegarde GitHub (js/04-sauvegarde.js). Toute autre adresse est refusée par le
+     navigateur. Une nouvelle source (police, image, service) s'ajoute ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src blob:; manifest-src 'self'; connect-src 'self' https://api.github.com https://gist.githubusercontent.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liànxí · Pratique du chinois</title>
 <link rel="manifest" href="manifest.json">
