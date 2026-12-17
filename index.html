@@ -801,23 +801,6 @@
   <!-- ============ MOTS ============ -->
   <section id="view-words" class="hidden">
     <div class="panel">
-      <h2>Ajouter des mots</h2>
-      <p class="hint" style="margin:0">Dépose une capture d'écran, un PDF ou un document dans le dossier Drive « Chinois » depuis ton téléphone (Partager, puis Google Drive) : le vocabulaire en est extrait automatiquement chaque matin à 7h30 et arrive ici au rechargement de la page. Pour un ajout immédiat : donne le contenu à ton tuteur Claude en session et dis « ajoute ».</p>
-    </div>
-
-    <div class="panel">
-      <h2>Voix chinoise</h2>
-      <select id="voice-select" onchange="setVoice(this.value)" aria-label="Choix de la voix chinoise"></select>
-      <button class="btn secondary" onclick="testVoice()">Écouter un exemple</button>
-      <p class="hint">Pour une voix plus naturelle sur iPhone : Réglages, Accessibilité, Contenu énoncé, Voix, Chinois, puis télécharge une version « Améliorée » ou « Premium » (Ting-Ting par exemple). Elle apparaîtra ensuite dans cette liste et sera choisie automatiquement.</p>
-    </div>
-
-    <div class="panel">
-      <h2>Mon vocabulaire (<span id="word-count">0</span>)</h2>
-      <ul class="words" id="word-list"></ul>
-    </div>
-
-    <div class="panel">
       <h2>Sauvegarde automatique</h2>
       <p class="hint" style="margin-top:0">Ta progression vit dans ce navigateur. Branchée sur GitHub, l'app en dépose une copie dans un gist privé pendant que tu révises, et tu la récupères sur n'importe quel appareil.</p>
       <div id="sync-etat" class="hint"></div>
@@ -831,6 +814,18 @@
         <button class="btn ghost" onclick="restaurerDepuisLigne()">Restaurer depuis la sauvegarde en ligne</button>
         <button class="btn ghost" onclick="desactiverSync()">Oublier le jeton sur cet appareil</button>
       </div>
+    </div>
+
+    <div class="panel">
+      <h2>Ajouter des mots</h2>
+      <p class="hint" style="margin:0">Dépose une capture d'écran, un PDF ou un document dans le dossier Drive « Chinois » depuis ton téléphone (Partager, puis Google Drive) : le vocabulaire en est extrait automatiquement chaque matin à 7h30 et arrive ici au rechargement de la page. Pour un ajout immédiat : donne le contenu à ton tuteur Claude en session et dis « ajoute ».</p>
+    </div>
+
+    <div class="panel">
+      <h2>Voix chinoise</h2>
+      <select id="voice-select" onchange="setVoice(this.value)" aria-label="Choix de la voix chinoise"></select>
+      <button class="btn secondary" onclick="testVoice()">Écouter un exemple</button>
+      <p class="hint">Pour une voix plus naturelle sur iPhone : Réglages, Accessibilité, Contenu énoncé, Voix, Chinois, puis télécharge une version « Améliorée » ou « Premium » (Ting-Ting par exemple). Elle apparaîtra ensuite dans cette liste et sera choisie automatiquement.</p>
     </div>
 
     <div class="panel">
@@ -849,6 +844,11 @@
       <button class="btn ghost" onclick="copierJournalMicro()">Copier le journal du micro</button>
       <button class="btn ghost" id="reset-btn" onclick="resetApp()">Tout réinitialiser</button>
       <div class="msg" id="maint-msg"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Mon vocabulaire (<span id="word-count">0</span>)</h2>
+      <ul class="words" id="word-list"></ul>
     </div>
   </section>
 
