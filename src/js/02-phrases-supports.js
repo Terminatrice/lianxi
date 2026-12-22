@@ -926,4 +926,59 @@ const PHRASES_SUPPORTS = {
       ["", "我一定完成作业。", "wǒ yídìng wánchéng zuòyè.", "Je finirai sûrement mes devoirs."],
     ]],
   ],
+  "HSK 3 · L18": [
+    ["Texte 1 · Un prêt au téléphone", [
+      ["朋友", "老周，我打算买房子了，想向你借点儿钱。", "lǎo Zhōu, wǒ dǎsuàn mǎi fángzi le, xiǎng xiàng nǐ jiè diǎnr qián.", "Lao Zhou, je compte acheter une maison, je voudrais t'emprunter un peu d'argent."],
+      ["周明", "没问题，只要我有，就一定会借给你的。还差多少？", "méi wèntí, zhǐyào wǒ yǒu, jiù yídìng huì jiè gěi nǐ de. hái chà duōshao?", "Pas de problème, du moment que j'en ai, je te le prêterai certainement. Il t'en manque combien ?"],
+      ["朋友", "还差5万块钱。", "hái chà wǔ wàn kuài qián.", "Il m'en manque encore cinquante mille yuans."],
+      ["周明", "好，钱下午打给你。你打算在哪儿买房？", "hǎo, qián xiàwǔ dǎ gěi nǐ. nǐ dǎsuàn zài nǎr mǎi fáng?", "D'accord, je te vire l'argent cet après-midi. Où comptes-tu acheter ?"],
+      ["朋友", "就在我们医院前面。", "jiù zài wǒmen yīyuàn qiánmiàn.", "Juste devant notre hôpital."],
+      ["周明", "那你以后去医院就方便了。", "nà nǐ yǐhòu qù yīyuàn jiù fāngbiàn le.", "Alors ce sera pratique pour toi d'aller à l'hôpital à l'avenir."],
+    ]],
+    ["Texte 2 · Un chien à la maison", [
+      ["小明", "妈妈，你看那只狗多可爱，眼睛大大的，嘴小小的，我们买回去吧。", "māma, nǐ kàn nà zhī gǒu duō kě'ài, yǎnjing dàdà de, zuǐ xiǎoxiǎo de, wǒmen mǎi huíqu ba.", "Maman, regarde comme ce chien est mignon, de grands yeux, une toute petite bouche, ramenons-le à la maison."],
+      ["妈妈", "动物和小孩儿一样，都需要人照顾。买回家去，谁照顾它啊？", "dòngwù hé xiǎoháir yíyàng, dōu xūyào rén zhàogù. mǎi huí jiā qù, shéi zhàogù tā a?", "Les animaux, comme les enfants, ont besoin qu'on s'occupe d'eux. Si on le ramène, qui s'en occupera ?"],
+      ["小明", "我照顾啊。只要你给我买，我就能照顾好它。", "wǒ zhàogù a. zhǐyào nǐ gěi wǒ mǎi, wǒ jiù néng zhàogù hǎo tā.", "Moi, je m'en occuperai. Si tu me l'achètes, je saurai bien m'en occuper."],
+      ["妈妈", "这段时间你自己的衣服都没洗，你能照顾好它吗？", "zhè duàn shíjiān nǐ zìjǐ de yīfu dōu méi xǐ, nǐ néng zhàogù hǎo tā ma?", "Ces derniers temps tu n'as même pas lavé tes propres vêtements, tu crois pouvoir bien t'occuper de lui ?"],
+    ]],
+    ["Texte 3 · Un entretien d'embauche", [
+      ["经理", "说说你为什么选择来我们公司工作。", "shuōshuo nǐ wèishénme xuǎnzé lái wǒmen gōngsī gōngzuò.", "Dites-moi pourquoi vous avez choisi de venir travailler dans notre entreprise."],
+      ["学生", "贵公司不但很有名，而且工作环境好。", "guì gōngsī búdàn hěn yǒumíng, érqiě gōngzuò huánjìng hǎo.", "Votre entreprise n'est pas seulement réputée, le cadre de travail y est en plus excellent."],
+      ["经理", "做这个工作有点儿累，需要经常去外地。你家人同意吗？", "zuò zhège gōngzuò yǒudiǎnr lèi, xūyào jīngcháng qù wàidì. nǐ jiārén tóngyì ma?", "Ce travail est un peu fatigant, il faut souvent partir en déplacement. Ta famille est-elle d'accord ?"],
+      ["学生", "只要我愿意，我相信他们就会同意的。", "zhǐyào wǒ yuànyì, wǒ xiāngxìn tāmen jiù huì tóngyì de.", "Du moment que je le veux, je crois qu'ils seront d'accord."],
+      ["经理", "好，那你明天来上班吧。关于这个工作，还有什么问题吗？", "hǎo, nà nǐ míngtiān lái shàngbān ba. guānyú zhège gōngzuò, hái yǒu shénme wèntí ma?", "Bien, alors venez travailler demain. Concernant ce poste, avez-vous d'autres questions ?"],
+      ["学生", "没有了，谢谢您给我这个机会，我会努力的。", "méiyǒu le, xièxie nín gěi wǒ zhège jīhuì, wǒ huì nǔlì de.", "Non, merci de me donner cette chance, je vais faire des efforts."],
+    ]],
+    ["Texte 4 · S'habituer à une nouvelle culture", [
+      ["", "不同的国家有不同的文化，每种文化都有自己的特点。", "bùtóng de guójiā yǒu bùtóng de wénhuà, měi zhǒng wénhuà dōu yǒu zìjǐ de tèdiǎn.", "Des pays différents ont des cultures différentes, chaque culture a ses propres particularités."],
+      ["", "到了一个新环境，你会觉得什么都很新鲜，而且还会觉得有点奇怪：", "dào le yí ge xīn huánjìng, nǐ huì juéde shénme dōu hěn xīnxiān, érqiě hái huì juéde yǒudiǎn qíguài:", "En arrivant dans un nouvel environnement, tout te paraîtra nouveau, et même un peu étrange :"],
+      ["", "有些国家的人名写在姓前面，有些国家的人名写在姓后面，", "yǒuxiē guójiā de rénmíng xiě zài xìng qiánmiàn, yǒuxiē guójiā de rénmíng xiě zài xìng hòumiàn,", "dans certains pays le prénom s'écrit avant le nom de famille, dans d'autres il s'écrit après,"],
+      ["", "但是只要经过一段时间，就会慢慢地习惯。", "dànshì zhǐyào jīngguò yí duàn shíjiān, jiù huì mànmàn de xíguàn.", "mais il suffira d'un peu de temps pour s'y habituer peu à peu."],
+    ]],
+    ["Grammaire · 向", [
+      ["", "他向我走来。", "tā xiàng wǒ zǒu lái.", "Il marche vers moi."],
+      ["", "我们向老师问好。", "wǒmen xiàng lǎoshī wènhǎo.", "Nous disons bonjour au professeur."],
+      ["", "飞机向南方飞去。", "fēijī xiàng nánfāng fēi qù.", "L'avion s'envole vers le sud."],
+    ]],
+    ["Grammaire · 只要……就……", [
+      ["", "只要我有时间，就一定跟你去旅游。", "zhǐyào wǒ yǒu shíjiān, jiù yídìng gēn nǐ qù lǚyóu.", "Il suffit que j'aie du temps, et je pars en voyage avec toi."],
+      ["", "我只要喜欢，就一定会买。", "wǒ zhǐyào xǐhuan, jiù yídìng huì mǎi.", "Dès que ça me plaît, je l'achète à coup sûr."],
+    ]],
+    ["Grammaire · 嘴 VS 口", [
+      ["", "那只狗的嘴小小的。", "nà zhī gǒu de zuǐ xiǎoxiǎo de.", "La bouche de ce chien est toute petite."],
+      ["", "你家有几口人？", "nǐ jiā yǒu jǐ kǒu rén?", "Combien êtes-vous dans ta famille ?"],
+    ]],
+    ["Grammaire · 不但……而且……", [
+      ["", "她不但学习好，而且爱帮助别人。", "tā búdàn xuéxí hǎo, érqiě ài bāngzhù biérén.", "Elle est non seulement bonne élève, elle aime en plus aider les autres."],
+      ["", "听说明天不但会下雨，而且会刮风。", "tīngshuō míngtiān búdàn huì xià yǔ, érqiě huì guāfēng.", "Il paraît qu'il pleuvra demain, et qu'en plus il y aura du vent."],
+    ]],
+    ["Grammaire · 关于", [
+      ["", "关于出国学习的事，妈妈已经同意了。", "guānyú chūguó xuéxí de shì, māma yǐjīng tóngyì le.", "À propos de partir étudier à l'étranger, maman a déjà donné son accord."],
+      ["", "我最近看了一些关于中国文化的电影。", "wǒ zuìjìn kàn le yìxiē guānyú Zhōngguó wénhuà de diànyǐng.", "J'ai vu récemment des films sur la culture chinoise."],
+    ]],
+    ["Grammaire · 地", [
+      ["", "她热情地回答了我的问题。", "tā rèqíng de huídá le wǒ de wèntí.", "Elle a répondu à ma question chaleureusement."],
+      ["", "你应该向他学习，认真地做好每一件事。", "nǐ yīnggāi xiàng tā xuéxí, rènzhēn de zuò hǎo měi yí jiàn shì.", "Tu devrais apprendre de lui, et bien faire chaque chose avec sérieux."],
+    ]],
+  ],
 };
