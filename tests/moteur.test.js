@@ -101,14 +101,14 @@ test("leçon du manuel : tous ses mots, y compris ceux pas encore rangés dans l
     const parTheme = state.cards.filter(c => c.theme === l).length;
     const seance = EMBED_COURS.find(s => leconsSeance(s).includes(l));
     return { n: cartes.length, parTheme, plage: leconsSeance({ lecon: "HSK 3 · L4–L6" }), seance: !!seance,
-      etrangers: cartes.filter(c => c.theme !== l && !LECONS_MANUEL[l].includes(c.hanzi)).length,
+      etrangers: cartes.filter(c => c.theme !== l && !LECONS_MANUEL[l].includes(c.hanzi) && !(EMBED_MOTS_SUPPORTS[l] || []).includes(c.hanzi)).length,
       manquants: LECONS_MANUEL[l].filter(h => !cartes.some(c => c.hanzi === h)),
       l10: LECONS_MANUEL["HSK 3 · L10"].filter(h => leconCartes("HSK 3 · L10").some(c => c.hanzi === h)).length,
       l10tout: leconCartes("HSK 3 · L10").length, nouveauL10: vocabNouveau("HSK 3 · L10").length, aVenirL10: state.cards.filter(c => LECONS_MANUEL["HSK 3 · L10"].includes(c.hanzi) && /à venir$/.test(c.theme || "")).length };
   });
   assert.deepEqual(r.plage, ["HSK 3 · L4", "HSK 3 · L5", "HSK 3 · L6"]);
   assert.ok(r.n >= r.parTheme && r.n > 0);
-  assert.equal(r.etrangers, 0, "aucun mot hors du thème ou de la liste du manuel");
+  assert.equal(r.etrangers, 0, "aucun mot hors du thème, de la liste du manuel ou du support");
   assert.deepEqual(r.manquants, [], "tous les mots du support de la leçon 9");
   assert.equal(r.l10, 15, "les 15 mots du support de la leçon 10");
   // 2026-12-03 : la leçon prend aussi les mots des dialogues et des exemples du support (audit des
@@ -116,6 +116,20 @@ test("leçon du manuel : tous ses mots, y compris ceux pas encore rangés dans l
   assert.ok(r.l10tout >= 15, "la leçon 10 garde au moins les mots de sa diapositive de vocabulaire");
   assert.equal(r.nouveauL10, 15, "« nouveau vocabulaire » reste la liste de la diapositive");
   assert.equal(r.aVenirL10, 0, "les mots de la leçon 10 ne sont plus « à venir »");
+});
+
+test("un mot de support rangé hors des leçons (手机, 电脑) figure dans une page de leçon, une seule fois (2026-12-27)", async () => {
+  const r = await ev(() => {
+    const compte = {};
+    leconsListe().forEach(l => leconCartes(l).forEach(c => { compte[c.hanzi] = (compte[c.hanzi] || 0) + 1; }));
+    const tous = Object.values(EMBED_MOTS_SUPPORTS).flat();
+    return { n: tous.length, doubles: tous.length - new Set(tous).size, absents: tous.filter(h => !compte[h]),
+      tel: compte["手机"] || 0, ordi: compte["电脑"] || 0 };
+  });
+  assert.ok(r.n > 20, "la liste n'est pas vide");
+  assert.equal(r.doubles, 0);
+  assert.deepEqual(r.absents, []);
+  assert.ok(r.tel && r.ordi, "手机 et 电脑 sont dans une page de leçon");
 });
 
 test("écran Cours : une page par leçon, sans date, phrases d'une séance « L9–L10 » réparties (2026-11-13)", async () => {

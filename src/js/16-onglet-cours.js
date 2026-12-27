@@ -283,6 +283,10 @@ function leconsSeance(s) {
 }
 function leconCartes(l) {
   const set = new Set(state.cards.filter(c => c.theme === l));
+  /* Mots du support rangés hors des leçons (手机, 电脑 en Informatique...) :
+     rattachés par la construction à la première leçon qui les contient (2026-12-27). */
+  const horsLecon = new Set(EMBED_MOTS_SUPPORTS[l] || []);
+  if (horsLecon.size) state.cards.forEach(c => { if (horsLecon.has(c.hanzi)) set.add(c); });
   const manuel = LECONS_MANUEL[l];
   if (manuel) {
     const parHanzi = new Map(state.cards.map(c => [c.hanzi, c]));
