@@ -132,14 +132,17 @@ test("écran Cours : une page par leçon, sans date, phrases d'une séance « L9
   assert.ok(r.l9.includes("吃得越多，胖得越快。") && !r.l9.includes("数学比历史难多了。"));
 });
 
-test("Cours : chaque leçon du HSK 3 a ses phrases en escalier, plages « L4–L6 » comprises (2026-11-14, leçons 11 à 17 le 2026-12-09)", async () => {
+test("Cours : chaque leçon du HSK 3 a ses phrases en escalier, plages « L4–L6 » comprises (2026-11-14, leçons 11 à 17 le 2026-12-09, 18 et 19 le 2026-12-27)", async () => {
   const r = await ev(() => {
     const vides = [], hsk3 = EMBED_ESCALIERS.filter(e => /^HSK 3/.test(e.lecon || ""));
-    for (let n = 1; n <= 17; n++) if (!escaliersLecon("HSK 3 · L" + n).length) vides.push(n);
-    const ranges = new Set(); for (let n = 1; n <= 17; n++) escaliersLecon("HSK 3 · L" + n).forEach(e => ranges.add(e.id));
+    /* Toutes les leçons du manuel présentes dans l'app, sans numéro écrit en dur : la 18 était restée vide sans alerte. */
+    const lecons = Object.keys(LECONS_TITRES).filter(l => /^HSK 3/.test(l)).map(l => +l.split("L")[1]);
+    for (const n of lecons) if (!escaliersLecon("HSK 3 · L" + n).length) vides.push(n);
+    const ranges = new Set(); for (const n of lecons) escaliersLecon("HSK 3 · L" + n).forEach(e => ranges.add(e.id));
     const blocs = ESCALIERS_MANUEL.filter(e => e.blocs.map(b => b[0]).join("") !== normHanzi(e.etapes[e.etapes.length - 1].hanzi)).map(e => e.id);
-    return { vides, perdus: hsk3.filter(e => !ranges.has(e.id)).map(e => e.id), blocs };
+    return { n: lecons.length, vides, perdus: hsk3.filter(e => !ranges.has(e.id)).map(e => e.id), blocs };
   });
+  assert.ok(r.n >= 19, "les 19 leçons sont contrôlées");
   assert.deepEqual(r.vides, []);
   assert.deepEqual(r.perdus, [], "chaque phrase en escalier du HSK 3 tombe dans une leçon");
   assert.deepEqual(r.blocs, [], "les blocs recomposent la phrase finale");

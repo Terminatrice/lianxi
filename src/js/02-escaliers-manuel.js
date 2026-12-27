@@ -1,4 +1,4 @@
-/* ---------- Phrases en escalier des leçons 7 à 17 du HSK 3 ----------
+/* ---------- Phrases en escalier des leçons 7 à 19 du HSK 3 ----------
    Demande de Daphnée (2026-11-14) : remettre le bouton « phrases longues »
    dans l'onglet Cours. Les leçons 7 à 10 n'avaient aucune phrase en escalier
    (vocab/escaliers.json s'arrête à la leçon 6). Celles-ci reprennent les
@@ -319,6 +319,59 @@ const ESCALIERS_MANUEL = [
       { hanzi: "必须运动。", pinyin: "bìxū yùndòng.", fr: "Il faut faire du sport.", ajout: "Le noyau : 必须 bìxū devant le verbe dit l'obligation." },
       { hanzi: "必须根据健康情况运动。", pinyin: "bìxū gēnjù jiànkāng qíngkuàng yùndòng.", fr: "Il faut faire du sport en fonction de sa santé.", ajout: "COMMENT : 根据健康情况 gēnjù jiànkāng qíngkuàng, « en fonction de l'état de santé », se place avant le verbe." },
       { hanzi: "必须根据自己的健康情况运动。", pinyin: "bìxū gēnjù zìjǐ de jiànkāng qíngkuàng yùndòng.", fr: "Il faut faire du sport en fonction de sa propre condition physique.", ajout: "自己的 zìjǐ de, « sa propre », précise de quelle santé il s'agit." },
+    ] },
+  { id: "manuel-l18-yuanyi-tongyi", lecon: "HSK 3 · L18",
+    blocs: [["只要", "zhǐyào", "du moment que", "LIEN"], ["我愿意", "wǒ yuànyì", "je le veux", "ACTION"], ["我", "wǒ", "je", "QUI"], ["相信", "xiāngxìn", "crois", "ACTION"], ["他们", "tāmen", "ils", "QUI"], ["就会", "jiù huì", "alors (futur)", "LIEN"], ["同意的", "tóngyì de", "seront d'accord", "RÉSULTAT"]],
+    etapes: [
+      { hanzi: "他们会同意的。", pinyin: "tāmen huì tóngyì de.", fr: "Ils seront d'accord.", ajout: "Le noyau : 会 huì… 的 de dit une prévision dont on est sûr." },
+      { hanzi: "我相信他们会同意的。", pinyin: "wǒ xiāngxìn tāmen huì tóngyì de.", fr: "Je crois qu'ils seront d'accord.", ajout: "我相信 wǒ xiāngxìn, « je crois que », se place devant toute la phrase." },
+      { hanzi: "只要我愿意，我相信他们就会同意的。", pinyin: "zhǐyào wǒ yuànyì, wǒ xiāngxìn tāmen jiù huì tóngyì de.", fr: "Du moment que je le veux, je crois qu'ils seront d'accord.", ajout: "La condition d'abord : 只要 zhǐyào… 就 jiù…, et 就 jiù se place après le sujet 他们 tāmen." },
+    ] },
+  { id: "manuel-l18-youming-huanjing", lecon: "HSK 3 · L18",
+    blocs: [["贵公司", "guì gōngsī", "votre entreprise", "QUI"], ["不但", "búdàn", "non seulement", "LIEN"], ["很有名", "hěn yǒumíng", "est réputée", "DEGRÉ"], ["而且", "érqiě", "mais en plus", "LIEN"], ["工作环境", "gōngzuò huánjìng", "le cadre de travail", "QUI"], ["好", "hǎo", "est bon", "DEGRÉ"]],
+    etapes: [
+      { hanzi: "贵公司很有名。", pinyin: "guì gōngsī hěn yǒumíng.", fr: "Votre entreprise est très réputée.", ajout: "Le noyau : 贵公司 guì gōngsī est la forme polie de « votre entreprise »." },
+      { hanzi: "贵公司很有名，工作环境好。", pinyin: "guì gōngsī hěn yǒumíng, gōngzuò huánjìng hǎo.", fr: "Votre entreprise est réputée, le cadre de travail est bon.", ajout: "Une deuxième qualité, simplement posée à côté de la première." },
+      { hanzi: "贵公司不但很有名，而且工作环境好。", pinyin: "guì gōngsī búdàn hěn yǒumíng, érqiě gōngzuò huánjìng hǎo.", fr: "Votre entreprise n'est pas seulement réputée, le cadre de travail y est en plus excellent.", ajout: "不但 búdàn… 而且 érqiě… relie les deux qualités et insiste sur la seconde." },
+    ] },
+  { id: "manuel-l18-jingguo-xiguan", lecon: "HSK 3 · L18",
+    blocs: [["但是", "dànshì", "mais", "LIEN"], ["只要", "zhǐyào", "il suffit de", "LIEN"], ["经过", "jīngguò", "passer", "ACTION"], ["一段时间", "yí duàn shíjiān", "un certain temps", "COMBIEN"], ["就会", "jiù huì", "alors (futur)", "LIEN"], ["慢慢地", "mànmàn de", "peu à peu", "COMMENT"], ["习惯", "xíguàn", "s'habituer", "ACTION"]],
+    etapes: [
+      { hanzi: "会习惯。", pinyin: "huì xíguàn.", fr: "On s'habituera.", ajout: "Le noyau : 会 huì devant le verbe dit ce qui va arriver." },
+      { hanzi: "会慢慢地习惯。", pinyin: "huì mànmàn de xíguàn.", fr: "On s'habituera peu à peu.", ajout: "COMMENT : 慢慢 mànmàn + 地 de se place devant le verbe." },
+      { hanzi: "只要经过一段时间，就会慢慢地习惯。", pinyin: "zhǐyào jīngguò yí duàn shíjiān, jiù huì mànmàn de xíguàn.", fr: "Il suffit d'un certain temps pour s'habituer peu à peu.", ajout: "La condition : 只要 zhǐyào… 就 jiù…, avec 一段时间 yí duàn shíjiān, « un certain temps »." },
+      { hanzi: "但是只要经过一段时间，就会慢慢地习惯。", pinyin: "dànshì zhǐyào jīngguò yí duàn shíjiān, jiù huì mànmàn de xíguàn.", fr: "Mais il suffit d'un certain temps pour s'habituer peu à peu.", ajout: "但是 dànshì, « mais », ouvre la phrase." },
+    ] },
+  { id: "manuel-l19-touming-erduo", lecon: "HSK 3 · L19",
+    blocs: [["女儿", "nǚ'ér", "notre fille", "QUI"], ["最近", "zuìjìn", "ces temps-ci", "QUAND"], ["喜欢", "xǐhuan", "aime", "ACTION"], ["把头发", "bǎ tóufa", "les cheveux", "QUOI"], ["放在", "fàng zài", "mettre à", "ACTION"], ["耳朵后面", "ěrduo hòumiàn", "derrière les oreilles", "OÙ"], ["你", "nǐ", "tu", "QUI"], ["知道", "zhīdào", "sais", "ACTION"], ["为什么", "wèishénme", "pourquoi", "QUOI"], ["吗", "ma", "(question)", "FIN"]],
+    etapes: [
+      { hanzi: "把头发放在后面。", pinyin: "bǎ tóufa fàng zài hòumiàn.", fr: "Mettre ses cheveux derrière.", ajout: "Le noyau : 把 bǎ + la chose déplacée, puis 放在 fàng zài + l'endroit d'arrivée." },
+      { hanzi: "把头发放在耳朵后面。", pinyin: "bǎ tóufa fàng zài ěrduo hòumiàn.", fr: "Mettre ses cheveux derrière ses oreilles.", ajout: "OÙ : 耳朵 ěrduo se place avant 后面 hòumiàn, « des oreilles, le derrière »." },
+      { hanzi: "女儿最近喜欢把头发放在耳朵后面。", pinyin: "nǚ'ér zuìjìn xǐhuan bǎ tóufa fàng zài ěrduo hòumiàn.", fr: "Ces temps-ci, notre fille aime mettre ses cheveux derrière ses oreilles.", ajout: "QUI et QUAND ouvrent la phrase, 喜欢 xǐhuan vient avant 把 bǎ." },
+      { hanzi: "女儿最近喜欢把头发放在耳朵后面，你知道为什么吗？", pinyin: "nǚ'ér zuìjìn xǐhuan bǎ tóufa fàng zài ěrduo hòumiàn, nǐ zhīdào wèishénme ma?", fr: "Ces temps-ci, notre fille aime mettre ses cheveux derrière ses oreilles, tu sais pourquoi ?", ajout: "La question 你知道为什么吗 nǐ zhīdào wèishénme ma s'ajoute à la fin, après une virgule." },
+    ] },
+  { id: "manuel-l19-xuan-zhaopian", lecon: "HSK 3 · L19",
+    blocs: [["上次", "shàng cì", "la dernière fois", "QUAND"], ["我们", "wǒmen", "nous", "QUI"], ["参加骑马比赛", "cānjiā qí mǎ bǐsài", "participer au concours d'équitation", "ACTION"], ["的照片", "de zhàopiàn", "les photos de", "QUOI"], ["我", "wǒ", "je", "QUI"], ["选了", "xuǎn le", "ai choisi", "ACTION"], ["几张", "jǐ zhāng", "quelques-unes", "COMBIEN"], ["洗出来了", "xǐ chūlái le", "fait tirer", "RÉSULTAT"]],
+    etapes: [
+      { hanzi: "照片洗出来了。", pinyin: "zhàopiàn xǐ chūlái le.", fr: "Les photos sont tirées.", ajout: "Le noyau : 洗 xǐ + 出来 chūlái, la photo existe maintenant sur papier." },
+      { hanzi: "照片，我选了几张洗出来了。", pinyin: "zhàopiàn, wǒ xuǎn le jǐ zhāng xǐ chūlái le.", fr: "Les photos, j'en ai choisi quelques-unes et je les ai fait tirer.", ajout: "COMBIEN : 几张 jǐ zhāng, avec 张 zhāng pour les choses plates, suit 选了 xuǎn le." },
+      { hanzi: "比赛的照片，我选了几张洗出来了。", pinyin: "bǐsài de zhàopiàn, wǒ xuǎn le jǐ zhāng xǐ chūlái le.", fr: "Les photos du concours, j'en ai fait tirer quelques-unes.", ajout: "比赛的 bǐsài de précise quelles photos, avant le nom." },
+      { hanzi: "上次我们参加骑马比赛的照片，我选了几张洗出来了。", pinyin: "shàng cì wǒmen cānjiā qí mǎ bǐsài de zhàopiàn, wǒ xuǎn le jǐ zhāng xǐ chūlái le.", fr: "J'ai choisi quelques photos du concours d'équitation de la dernière fois, et je les ai fait tirer.", ajout: "Toute la précision, « le concours auquel nous avons participé la dernière fois », passe avant 的 de." },
+    ] },
+  { id: "manuel-l19-anjing-xialai", lecon: "HSK 3 · L19",
+    blocs: [["哭的时候", "kū de shíhou", "quand elle pleure", "QUAND"], ["只要", "zhǐyào", "il suffit que", "LIEN"], ["她爸爸", "tā bàba", "son père", "QUI"], ["学小鸟叫", "xué xiǎoniǎo jiào", "imite un petit oiseau", "ACTION"], ["她", "tā", "elle", "QUI"], ["马上就", "mǎshàng jiù", "aussitôt", "LIEN"], ["安静下来了", "ānjìng xiàlái le", "se calme", "RÉSULTAT"]],
+    etapes: [
+      { hanzi: "她安静下来了。", pinyin: "tā ānjìng xiàlái le.", fr: "Elle s'est calmée.", ajout: "Le noyau : 安静 ānjìng + 下来 xiàlái, le passage de l'agitation au calme." },
+      { hanzi: "她马上就安静下来了。", pinyin: "tā mǎshàng jiù ānjìng xiàlái le.", fr: "Elle s'est calmée aussitôt.", ajout: "马上就 mǎshàng jiù se place entre le sujet et l'adjectif." },
+      { hanzi: "只要她爸爸学小鸟叫，她马上就安静下来了。", pinyin: "zhǐyào tā bàba xué xiǎoniǎo jiào, tā mǎshàng jiù ānjìng xiàlái le.", fr: "Il suffit que son père imite un petit oiseau et elle se calme aussitôt.", ajout: "La condition d'abord : 只要 zhǐyào… 就 jiù…, « il suffit que… et… »." },
+      { hanzi: "哭的时候，只要她爸爸学小鸟叫，她马上就安静下来了。", pinyin: "kū de shíhou, zhǐyào tā bàba xué xiǎoniǎo jiào, tā mǎshàng jiù ānjìng xiàlái le.", fr: "Quand elle pleure, il suffit que son père imite un petit oiseau et elle se calme aussitôt.", ajout: "QUAND : 哭的时候 kū de shíhou, « quand elle pleure », ouvre la phrase." },
+    ] },
+  { id: "manuel-l19-zhaopian-fagei", lecon: "HSK 3 · L19",
+    blocs: [["我", "wǒ", "je", "QUI"], ["想", "xiǎng", "veux", "ACTION"], ["快点儿", "kuài diǎnr", "vite", "COMMENT"], ["把照片", "bǎ zhàopiàn", "les photos", "QUOI"], ["发给", "fā gěi", "envoyer à", "ACTION"], ["大家", "dàjiā", "tout le monde", "À QUI"], ["叫", "jiào", "faire que", "LIEN"], ["朋友们", "péngyoumen", "mes amis", "QUI"], ["也", "yě", "aussi", "LIEN"], ["高兴高兴", "gāoxìng gāoxìng", "se réjouissent un peu", "RÉSULTAT"]],
+    etapes: [
+      { hanzi: "我把照片发给大家。", pinyin: "wǒ bǎ zhàopiàn fā gěi dàjiā.", fr: "J'envoie les photos à tout le monde.", ajout: "Le noyau : 把 bǎ + 照片 zhàopiàn, puis 发给 fā gěi + la personne." },
+      { hanzi: "我想快点儿把照片发给大家。", pinyin: "wǒ xiǎng kuài diǎnr bǎ zhàopiàn fā gěi dàjiā.", fr: "Je veux vite envoyer les photos à tout le monde.", ajout: "COMMENT : 快点儿 kuài diǎnr se place après 想 xiǎng et avant 把 bǎ." },
+      { hanzi: "我想快点儿把照片发给大家，叫朋友们也高兴高兴。", pinyin: "wǒ xiǎng kuài diǎnr bǎ zhàopiàn fā gěi dàjiā, jiào péngyoumen yě gāoxìng gāoxìng.", fr: "Je veux vite envoyer les photos à tout le monde, pour que mes amis en profitent aussi.", ajout: "叫朋友们也高兴高兴 jiào péngyoumen yě gāoxìng gāoxìng dit le but ; l'adjectif répété adoucit : « se réjouir un peu »." },
     ] },
 ];
 {

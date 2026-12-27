@@ -37,6 +37,7 @@ const LECONS_MANUEL = {
   "HSK 3 · L16": ["城市", "如果", "认为", "皮鞋", "帽子", "长", "可爱", "米", "公斤", "鼻子", "头发", "检查", "刷牙", "关系", "别人", "词语"],
   "HSK 3 · L17": ["请假", "一共", "邻居", "后来", "爱好", "办法", "饱", "为了", "决定", "选择", "冬天", "必须", "根据", "情况", "口", "渴"],
   "HSK 3 · L18": ["向", "万", "只", "嘴", "动物", "段", "不但", "有名", "同意", "相信", "关于", "机会", "国家", "种", "特点", "奇怪", "地"],
+  "HSK 3 · L19": ["耳朵", "脸", "短", "马", "张", "位", "蓝", "秋天", "过", "鸟", "哭", "黄河", "船", "经过"],
 };
 /* Titres des leçons du HSK 3, tels qu'ils figurent en tête des supports
    (leçons 3 et 7 : titres du manuel, faute de support sur le Drive). */
@@ -58,7 +59,8 @@ const LECONS_TITRES = {
   "HSK 3 · L15": ["其他都没什么问题", "Tout le reste ne pose aucun problème"],
   "HSK 3 · L16": ["我现在累得下了班就想睡觉", "Je suis si fatigué que je veux dormir dès la sortie du travail"],
   "HSK 3 · L17": ["谁都有办法看好你的“病”", "Tout le monde a un moyen de soigner ta « maladie »"],
-  "HSK 3 · L18": ["我相信他们会同意的", "I believe they will agree."],
+  "HSK 3 · L18": ["我相信他们会同意的", "Je suis sûre qu'ils seront d'accord"],
+  "HSK 3 · L19": ["你没看出来吗", "Tu ne l'as pas reconnu ?"],
 };
 /* ---------- Expressions du début des supports (热身) ----------
    Demande de Daphnée (2026-11-14) : « je ne passe jamais en revue les
@@ -90,4 +92,5 @@ const LECONS_DICTONS = {
   "HSK 3 · L15": ["一是一，二是二"],
   "HSK 3 · L17": ["早睡早起身体好"],
   "HSK 3 · L18": ["见怪不怪"],
+  "HSK 3 · L19": ["女大十八变", "百闻不如一见"],
 };
